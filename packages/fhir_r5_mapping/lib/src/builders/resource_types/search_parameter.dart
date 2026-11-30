@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         SearchParameter,
         SearchParameterComponent,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -58,9 +60,13 @@ class SearchParameterBuilder extends CanonicalResourceBuilder {
     this.modifier,
     this.chain,
     this.component,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXSearchParameterBuilder>(
+                'SearchParameterBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'SearchParameter',
           resourceType: R5ResourceType.SearchParameter,
@@ -389,7 +395,7 @@ class SearchParameterBuilder extends CanonicalResourceBuilder {
   factory SearchParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterBuilder.fromJson(json);
     } else {
@@ -2164,9 +2170,12 @@ class SearchParameterBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXSearchParameterBuilder>(
+              'SearchParameterBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2561,7 +2570,7 @@ class SearchParameterComponentBuilder extends BackboneElementBuilder {
   factory SearchParameterComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SearchParameterComponentBuilder.fromJson(json);
     } else {

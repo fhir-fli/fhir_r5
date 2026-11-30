@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         CareTeam,
         CareTeamParticipant,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -238,7 +240,7 @@ class CareTeamBuilder extends DomainResourceBuilder {
   factory CareTeamBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamBuilder.fromJson(json);
     } else {
@@ -1169,7 +1171,9 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
     PeriodBuilder? coveragePeriod,
     TimingBuilder? coverageTiming,
     super.disallowExtensions,
-  })  : coverageX = coverageX ?? coveragePeriod ?? coverageTiming,
+  })  : coverageX = singleChoice<CoverageXCareTeamParticipantBuilder>(
+            'CareTeamParticipantBuilder.coverage[x]',
+            [coverageX, coveragePeriod, coverageTiming]),
         super(
           objectPath: 'CareTeam.participant',
         );
@@ -1270,7 +1274,7 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
   factory CareTeamParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CareTeamParticipantBuilder.fromJson(json);
     } else {
@@ -1677,8 +1681,10 @@ class CareTeamParticipantBuilder extends BackboneElementBuilder {
       role: role ?? this.role,
       member: member ?? this.member,
       onBehalfOf: onBehalfOf ?? this.onBehalfOf,
-      coverageX:
-          coverageX ?? coveragePeriod ?? coverageTiming ?? this.coverageX,
+      coverageX: singleChoice<CoverageXCareTeamParticipantBuilder>(
+              'CareTeamParticipantBuilder.coverage[x]',
+              [coverageX, coveragePeriod, coverageTiming]) ??
+          this.coverageX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

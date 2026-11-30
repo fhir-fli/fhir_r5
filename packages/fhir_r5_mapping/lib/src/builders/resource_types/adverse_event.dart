@@ -10,6 +10,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         AdverseEventSupportingInfo,
         AdverseEventSuspectEntity,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -70,10 +72,13 @@ class AdverseEventBuilder extends DomainResourceBuilder {
     this.mitigatingAction,
     this.supportingInfo,
     this.note,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXAdverseEventBuilder>(
+            'AdverseEventBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'AdverseEvent',
           resourceType: R5ResourceType.AdverseEvent,
@@ -381,7 +386,7 @@ class AdverseEventBuilder extends DomainResourceBuilder {
   factory AdverseEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventBuilder.fromJson(json);
     } else {
@@ -1669,10 +1674,13 @@ class AdverseEventBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXAdverseEventBuilder>(
+              'AdverseEventBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       detected: detected ?? this.detected,
       recordedDate: recordedDate ?? this.recordedDate,
@@ -2015,7 +2023,7 @@ class AdverseEventParticipantBuilder extends BackboneElementBuilder {
   factory AdverseEventParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventParticipantBuilder.fromJson(json);
     } else {
@@ -2376,7 +2384,9 @@ class AdverseEventSuspectEntityBuilder extends BackboneElementBuilder {
     ReferenceBuilder? instanceReference,
     this.causality,
     super.disallowExtensions,
-  })  : instanceX = instanceX ?? instanceCodeableConcept ?? instanceReference,
+  })  : instanceX = singleChoice<InstanceXAdverseEventSuspectEntityBuilder>(
+            'AdverseEventSuspectEntityBuilder.instance[x]',
+            [instanceX, instanceCodeableConcept, instanceReference]),
         super(
           objectPath: 'AdverseEvent.suspectEntity',
         );
@@ -2468,7 +2478,7 @@ class AdverseEventSuspectEntityBuilder extends BackboneElementBuilder {
   factory AdverseEventSuspectEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntityBuilder.fromJson(json);
     } else {
@@ -2822,9 +2832,9 @@ class AdverseEventSuspectEntityBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      instanceX: instanceX ??
-          instanceCodeableConcept ??
-          instanceReference ??
+      instanceX: singleChoice<InstanceXAdverseEventSuspectEntityBuilder>(
+              'AdverseEventSuspectEntityBuilder.instance[x]',
+              [instanceX, instanceCodeableConcept, instanceReference]) ??
           this.instanceX,
       causality: causality ?? this.causality,
     )..objectPath = newObjectPath;
@@ -2993,7 +3003,7 @@ class AdverseEventCausalityBuilder extends BackboneElementBuilder {
   factory AdverseEventCausalityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausalityBuilder.fromJson(json);
     } else {
@@ -3387,7 +3397,9 @@ class AdverseEventContributingFactorBuilder extends BackboneElementBuilder {
     ReferenceBuilder? itemReference,
     CodeableConceptBuilder? itemCodeableConcept,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemReference ?? itemCodeableConcept,
+  })  : itemX = singleChoice<ItemXAdverseEventContributingFactorBuilder>(
+            'AdverseEventContributingFactorBuilder.item[x]',
+            [itemX, itemReference, itemCodeableConcept]),
         super(
           objectPath: 'AdverseEvent.contributingFactor',
         );
@@ -3473,7 +3485,7 @@ class AdverseEventContributingFactorBuilder extends BackboneElementBuilder {
   factory AdverseEventContributingFactorBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventContributingFactorBuilder.fromJson(json);
     } else {
@@ -3799,7 +3811,10 @@ class AdverseEventContributingFactorBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemReference ?? itemCodeableConcept ?? this.itemX,
+      itemX: singleChoice<ItemXAdverseEventContributingFactorBuilder>(
+              'AdverseEventContributingFactorBuilder.item[x]',
+              [itemX, itemReference, itemCodeableConcept]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -3868,7 +3883,9 @@ class AdverseEventPreventiveActionBuilder extends BackboneElementBuilder {
     ReferenceBuilder? itemReference,
     CodeableConceptBuilder? itemCodeableConcept,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemReference ?? itemCodeableConcept,
+  })  : itemX = singleChoice<ItemXAdverseEventPreventiveActionBuilder>(
+            'AdverseEventPreventiveActionBuilder.item[x]',
+            [itemX, itemReference, itemCodeableConcept]),
         super(
           objectPath: 'AdverseEvent.preventiveAction',
         );
@@ -3954,7 +3971,7 @@ class AdverseEventPreventiveActionBuilder extends BackboneElementBuilder {
   factory AdverseEventPreventiveActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventPreventiveActionBuilder.fromJson(json);
     } else {
@@ -4279,7 +4296,10 @@ class AdverseEventPreventiveActionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemReference ?? itemCodeableConcept ?? this.itemX,
+      itemX: singleChoice<ItemXAdverseEventPreventiveActionBuilder>(
+              'AdverseEventPreventiveActionBuilder.item[x]',
+              [itemX, itemReference, itemCodeableConcept]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4349,7 +4369,9 @@ class AdverseEventMitigatingActionBuilder extends BackboneElementBuilder {
     ReferenceBuilder? itemReference,
     CodeableConceptBuilder? itemCodeableConcept,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemReference ?? itemCodeableConcept,
+  })  : itemX = singleChoice<ItemXAdverseEventMitigatingActionBuilder>(
+            'AdverseEventMitigatingActionBuilder.item[x]',
+            [itemX, itemReference, itemCodeableConcept]),
         super(
           objectPath: 'AdverseEvent.mitigatingAction',
         );
@@ -4435,7 +4457,7 @@ class AdverseEventMitigatingActionBuilder extends BackboneElementBuilder {
   factory AdverseEventMitigatingActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventMitigatingActionBuilder.fromJson(json);
     } else {
@@ -4761,7 +4783,10 @@ class AdverseEventMitigatingActionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemReference ?? itemCodeableConcept ?? this.itemX,
+      itemX: singleChoice<ItemXAdverseEventMitigatingActionBuilder>(
+              'AdverseEventMitigatingActionBuilder.item[x]',
+              [itemX, itemReference, itemCodeableConcept]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4830,7 +4855,9 @@ class AdverseEventSupportingInfoBuilder extends BackboneElementBuilder {
     ReferenceBuilder? itemReference,
     CodeableConceptBuilder? itemCodeableConcept,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemReference ?? itemCodeableConcept,
+  })  : itemX = singleChoice<ItemXAdverseEventSupportingInfoBuilder>(
+            'AdverseEventSupportingInfoBuilder.item[x]',
+            [itemX, itemReference, itemCodeableConcept]),
         super(
           objectPath: 'AdverseEvent.supportingInfo',
         );
@@ -4916,7 +4943,7 @@ class AdverseEventSupportingInfoBuilder extends BackboneElementBuilder {
   factory AdverseEventSupportingInfoBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSupportingInfoBuilder.fromJson(json);
     } else {
@@ -5250,7 +5277,10 @@ class AdverseEventSupportingInfoBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      itemX: itemX ?? itemReference ?? itemCodeableConcept ?? this.itemX,
+      itemX: singleChoice<ItemXAdverseEventSupportingInfoBuilder>(
+              'AdverseEventSupportingInfoBuilder.item[x]',
+              [itemX, itemReference, itemCodeableConcept]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

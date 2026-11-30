@@ -8,6 +8,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         EvidenceVariableDefinitionByTypeAndValue,
         EvidenceVariableTimeFromEvent,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -61,9 +63,13 @@ class EvidenceVariableBuilder extends MetadataResourceBuilder {
     this.characteristic,
     this.handling,
     this.category,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXEvidenceVariableBuilder>(
+                'EvidenceVariableBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'EvidenceVariable',
           resourceType: R5ResourceType.EvidenceVariable,
@@ -401,7 +407,7 @@ class EvidenceVariableBuilder extends MetadataResourceBuilder {
   factory EvidenceVariableBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableBuilder.fromJson(json);
     } else {
@@ -1882,9 +1888,12 @@ class EvidenceVariableBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXEvidenceVariableBuilder>(
+              'EvidenceVariableBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -2200,8 +2209,14 @@ class EvidenceVariableCharacteristicBuilder extends BackboneElementBuilder {
     RangeBuilder? durationRange,
     this.timeFromEvent,
     super.disallowExtensions,
-  })  : instancesX = instancesX ?? instancesQuantity ?? instancesRange,
-        durationX = durationX ?? durationQuantity ?? durationRange,
+  })  : instancesX =
+            singleChoice<InstancesXEvidenceVariableCharacteristicBuilder>(
+                'EvidenceVariableCharacteristicBuilder.instances[x]',
+                [instancesX, instancesQuantity, instancesRange]),
+        durationX =
+            singleChoice<DurationXEvidenceVariableCharacteristicBuilder>(
+                'EvidenceVariableCharacteristicBuilder.duration[x]',
+                [durationX, durationQuantity, durationRange]),
         super(
           objectPath: 'EvidenceVariable.characteristic',
         );
@@ -2376,7 +2391,7 @@ class EvidenceVariableCharacteristicBuilder extends BackboneElementBuilder {
   factory EvidenceVariableCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCharacteristicBuilder.fromJson(json);
     } else {
@@ -3202,10 +3217,14 @@ class EvidenceVariableCharacteristicBuilder extends BackboneElementBuilder {
           definitionByTypeAndValue ?? this.definitionByTypeAndValue,
       definitionByCombination:
           definitionByCombination ?? this.definitionByCombination,
-      instancesX:
-          instancesX ?? instancesQuantity ?? instancesRange ?? this.instancesX,
-      durationX:
-          durationX ?? durationQuantity ?? durationRange ?? this.durationX,
+      instancesX: singleChoice<InstancesXEvidenceVariableCharacteristicBuilder>(
+              'EvidenceVariableCharacteristicBuilder.instances[x]',
+              [instancesX, instancesQuantity, instancesRange]) ??
+          this.instancesX,
+      durationX: singleChoice<DurationXEvidenceVariableCharacteristicBuilder>(
+              'EvidenceVariableCharacteristicBuilder.duration[x]',
+              [durationX, durationQuantity, durationRange]) ??
+          this.durationX,
       timeFromEvent: timeFromEvent ?? this.timeFromEvent,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3362,13 +3381,17 @@ class EvidenceVariableDefinitionByTypeAndValueBuilder
     FhirIdBuilder? valueId,
     this.offset,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference ??
-            valueId,
+  })  : valueX =
+            singleChoice<ValueXEvidenceVariableDefinitionByTypeAndValueBuilder>(
+                'EvidenceVariableDefinitionByTypeAndValueBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference,
+          valueId
+        ]),
         super(
           objectPath:
               'EvidenceVariable.characteristic.definitionByTypeAndValue',
@@ -3489,7 +3512,7 @@ class EvidenceVariableDefinitionByTypeAndValueBuilder
   factory EvidenceVariableDefinitionByTypeAndValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionByTypeAndValueBuilder.fromJson(json);
     } else {
@@ -4047,14 +4070,18 @@ class EvidenceVariableDefinitionByTypeAndValueBuilder
       type: type ?? this.type,
       method: method ?? this.method,
       device: device ?? this.device,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
-          valueReference ??
-          valueId ??
-          this.valueX,
+      valueX:
+          singleChoice<ValueXEvidenceVariableDefinitionByTypeAndValueBuilder>(
+                  'EvidenceVariableDefinitionByTypeAndValueBuilder.value[x]', [
+                valueX,
+                valueCodeableConcept,
+                valueBoolean,
+                valueQuantity,
+                valueRange,
+                valueReference,
+                valueId
+              ]) ??
+              this.valueX,
       offset: offset ?? this.offset,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -4250,7 +4277,7 @@ class EvidenceVariableDefinitionByCombinationBuilder
   factory EvidenceVariableDefinitionByCombinationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionByCombinationBuilder.fromJson(json);
     } else {
@@ -4690,11 +4717,14 @@ class EvidenceVariableTimeFromEventBuilder extends BackboneElementBuilder {
     this.quantity,
     this.range,
     super.disallowExtensions,
-  })  : eventX = eventX ??
-            eventCodeableConcept ??
-            eventReference ??
-            eventDateTime ??
-            eventId,
+  })  : eventX = singleChoice<EventXEvidenceVariableTimeFromEventBuilder>(
+            'EvidenceVariableTimeFromEventBuilder.event[x]', [
+          eventX,
+          eventCodeableConcept,
+          eventReference,
+          eventDateTime,
+          eventId
+        ]),
         super(
           objectPath: 'EvidenceVariable.characteristic.timeFromEvent',
         );
@@ -4808,7 +4838,7 @@ class EvidenceVariableTimeFromEventBuilder extends BackboneElementBuilder {
   factory EvidenceVariableTimeFromEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableTimeFromEventBuilder.fromJson(json);
     } else {
@@ -5320,11 +5350,14 @@ class EvidenceVariableTimeFromEventBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       description: description ?? this.description,
       note: note ?? this.note,
-      eventX: eventX ??
-          eventCodeableConcept ??
-          eventReference ??
-          eventDateTime ??
-          eventId ??
+      eventX: singleChoice<EventXEvidenceVariableTimeFromEventBuilder>(
+              'EvidenceVariableTimeFromEventBuilder.event[x]', [
+            eventX,
+            eventCodeableConcept,
+            eventReference,
+            eventDateTime,
+            eventId
+          ]) ??
           this.eventX,
       quantity: quantity ?? this.quantity,
       range: range ?? this.range,
@@ -5422,7 +5455,9 @@ class EvidenceVariableCategoryBuilder extends BackboneElementBuilder {
     QuantityBuilder? valueQuantity,
     RangeBuilder? valueRange,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity ?? valueRange,
+  })  : valueX = singleChoice<ValueXEvidenceVariableCategoryBuilder>(
+            'EvidenceVariableCategoryBuilder.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity, valueRange]),
         super(
           objectPath: 'EvidenceVariable.category',
         );
@@ -5513,7 +5548,7 @@ class EvidenceVariableCategoryBuilder extends BackboneElementBuilder {
   factory EvidenceVariableCategoryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCategoryBuilder.fromJson(json);
     } else {
@@ -5906,10 +5941,9 @@ class EvidenceVariableCategoryBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       name: name ?? this.name,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueRange ??
+      valueX: singleChoice<ValueXEvidenceVariableCategoryBuilder>(
+              'EvidenceVariableCategoryBuilder.value[x]',
+              [valueX, valueCodeableConcept, valueQuantity, valueRange]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

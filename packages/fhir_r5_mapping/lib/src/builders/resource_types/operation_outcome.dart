@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         OperationOutcome,
         OperationOutcomeIssue,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -146,7 +148,7 @@ class OperationOutcomeBuilder extends DomainResourceBuilder {
   factory OperationOutcomeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationOutcomeBuilder.fromJson(json);
     } else {
@@ -776,7 +778,7 @@ class OperationOutcomeIssueBuilder extends BackboneElementBuilder {
   factory OperationOutcomeIssueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationOutcomeIssueBuilder.fromJson(json);
     } else {

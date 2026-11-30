@@ -1,6 +1,13 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show Goal, GoalTarget, R5ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Goal,
+        GoalTarget,
+        R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -40,7 +47,8 @@ class GoalBuilder extends DomainResourceBuilder {
     this.addresses,
     this.note,
     this.outcome,
-  })  : startX = startX ?? startDate ?? startCodeableConcept,
+  })  : startX = singleChoice<StartXGoalBuilder>(
+            'GoalBuilder.start[x]', [startX, startDate, startCodeableConcept]),
         super(
           objectPath: 'Goal',
           resourceType: R5ResourceType.Goal,
@@ -275,7 +283,7 @@ class GoalBuilder extends DomainResourceBuilder {
   factory GoalBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GoalBuilder.fromJson(json);
     } else {
@@ -1257,7 +1265,9 @@ class GoalBuilder extends DomainResourceBuilder {
       priority: priority ?? this.priority,
       description: description ?? this.description,
       subject: subject ?? this.subject,
-      startX: startX ?? startDate ?? startCodeableConcept ?? this.startX,
+      startX: singleChoice<StartXGoalBuilder>('GoalBuilder.start[x]',
+              [startX, startDate, startCodeableConcept]) ??
+          this.startX,
       target: target ?? this.target,
       statusDate: statusDate ?? this.statusDate,
       statusReason: statusReason ?? this.statusReason,
@@ -1462,15 +1472,19 @@ class GoalTargetBuilder extends BackboneElementBuilder {
     FhirDateBuilder? dueDate,
     FhirDurationBuilder? dueDuration,
     super.disallowExtensions,
-  })  : detailX = detailX ??
-            detailQuantity ??
-            detailRange ??
-            detailCodeableConcept ??
-            detailString ??
-            detailBoolean ??
-            detailInteger ??
-            detailRatio,
-        dueX = dueX ?? dueDate ?? dueDuration,
+  })  : detailX = singleChoice<DetailXGoalTargetBuilder>(
+            'GoalTargetBuilder.detail[x]', [
+          detailX,
+          detailQuantity,
+          detailRange,
+          detailCodeableConcept,
+          detailString,
+          detailBoolean,
+          detailInteger,
+          detailRatio
+        ]),
+        dueX = singleChoice<DueXGoalTargetBuilder>(
+            'GoalTargetBuilder.due[x]', [dueX, dueDate, dueDuration]),
         super(
           objectPath: 'Goal.target',
         );
@@ -1571,7 +1585,7 @@ class GoalTargetBuilder extends BackboneElementBuilder {
   factory GoalTargetBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return GoalTargetBuilder.fromJson(json);
     } else {
@@ -2167,16 +2181,21 @@ class GoalTargetBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       measure: measure ?? this.measure,
-      detailX: detailX ??
-          detailQuantity ??
-          detailRange ??
-          detailCodeableConcept ??
-          detailString ??
-          detailBoolean ??
-          detailInteger ??
-          detailRatio ??
+      detailX: singleChoice<DetailXGoalTargetBuilder>(
+              'GoalTargetBuilder.detail[x]', [
+            detailX,
+            detailQuantity,
+            detailRange,
+            detailCodeableConcept,
+            detailString,
+            detailBoolean,
+            detailInteger,
+            detailRatio
+          ]) ??
           this.detailX,
-      dueX: dueX ?? dueDate ?? dueDuration ?? this.dueX,
+      dueX: singleChoice<DueXGoalTargetBuilder>(
+              'GoalTargetBuilder.due[x]', [dueX, dueDate, dueDuration]) ??
+          this.dueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

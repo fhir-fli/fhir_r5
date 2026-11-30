@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         MessageHeaderResponse,
         MessageHeaderSource,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -42,7 +44,9 @@ class MessageHeaderBuilder extends DomainResourceBuilder {
     this.response,
     this.focus,
     this.definition,
-  })  : eventX = eventX ?? eventCoding ?? eventCanonical,
+  })  : eventX = singleChoice<EventXMessageHeaderBuilder>(
+            'MessageHeaderBuilder.event[x]',
+            [eventX, eventCoding, eventCanonical]),
         super(
           objectPath: 'MessageHeader',
           resourceType: R5ResourceType.MessageHeader,
@@ -224,7 +228,7 @@ class MessageHeaderBuilder extends DomainResourceBuilder {
   factory MessageHeaderBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderBuilder.fromJson(json);
     } else {
@@ -971,7 +975,10 @@ class MessageHeaderBuilder extends DomainResourceBuilder {
       contained: contained ?? this.contained,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      eventX: eventX ?? eventCoding ?? eventCanonical ?? this.eventX,
+      eventX: singleChoice<EventXMessageHeaderBuilder>(
+              'MessageHeaderBuilder.event[x]',
+              [eventX, eventCoding, eventCanonical]) ??
+          this.eventX,
       destination: destination ?? this.destination,
       sender: sender ?? this.sender,
       author: author ?? this.author,
@@ -1136,7 +1143,9 @@ class MessageHeaderDestinationBuilder extends BackboneElementBuilder {
     this.target,
     this.receiver,
     super.disallowExtensions,
-  })  : endpointX = endpointX ?? endpointUrl ?? endpointReference,
+  })  : endpointX = singleChoice<EndpointXMessageHeaderDestinationBuilder>(
+            'MessageHeaderDestinationBuilder.endpoint[x]',
+            [endpointX, endpointUrl, endpointReference]),
         super(
           objectPath: 'MessageHeader.destination',
         );
@@ -1238,7 +1247,7 @@ class MessageHeaderDestinationBuilder extends BackboneElementBuilder {
   factory MessageHeaderDestinationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderDestinationBuilder.fromJson(json);
     } else {
@@ -1656,8 +1665,10 @@ class MessageHeaderDestinationBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      endpointX:
-          endpointX ?? endpointUrl ?? endpointReference ?? this.endpointX,
+      endpointX: singleChoice<EndpointXMessageHeaderDestinationBuilder>(
+              'MessageHeaderDestinationBuilder.endpoint[x]',
+              [endpointX, endpointUrl, endpointReference]) ??
+          this.endpointX,
       name: name ?? this.name,
       target: target ?? this.target,
       receiver: receiver ?? this.receiver,
@@ -1751,7 +1762,9 @@ class MessageHeaderSourceBuilder extends BackboneElementBuilder {
     this.version,
     this.contact,
     super.disallowExtensions,
-  })  : endpointX = endpointX ?? endpointUrl ?? endpointReference,
+  })  : endpointX = singleChoice<EndpointXMessageHeaderSourceBuilder>(
+            'MessageHeaderSourceBuilder.endpoint[x]',
+            [endpointX, endpointUrl, endpointReference]),
         super(
           objectPath: 'MessageHeader.source',
         );
@@ -1858,7 +1871,7 @@ class MessageHeaderSourceBuilder extends BackboneElementBuilder {
   factory MessageHeaderSourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderSourceBuilder.fromJson(json);
     } else {
@@ -2324,8 +2337,10 @@ class MessageHeaderSourceBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      endpointX:
-          endpointX ?? endpointUrl ?? endpointReference ?? this.endpointX,
+      endpointX: singleChoice<EndpointXMessageHeaderSourceBuilder>(
+              'MessageHeaderSourceBuilder.endpoint[x]',
+              [endpointX, endpointUrl, endpointReference]) ??
+          this.endpointX,
       name: name ?? this.name,
       software: software ?? this.software,
       version: version ?? this.version,
@@ -2517,7 +2532,7 @@ class MessageHeaderResponseBuilder extends BackboneElementBuilder {
   factory MessageHeaderResponseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderResponseBuilder.fromJson(json);
     } else {

@@ -192,7 +192,7 @@ class FhirEndpoint extends DomainResource {
   factory FhirEndpoint.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirEndpoint.fromJson(json);
     } else {
@@ -767,7 +767,7 @@ class EndpointPayload extends BackboneElement {
   factory EndpointPayload.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EndpointPayload.fromJson(json);
     } else {

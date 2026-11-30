@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         SupplyDelivery,
         SupplyDeliverySuppliedItem,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -38,10 +40,13 @@ class SupplyDeliveryBuilder extends DomainResourceBuilder {
     this.supplier,
     this.destination,
     this.receiver,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXSupplyDeliveryBuilder>(
+            'SupplyDeliveryBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'SupplyDelivery',
           resourceType: R5ResourceType.SupplyDelivery,
@@ -240,7 +245,7 @@ class SupplyDeliveryBuilder extends DomainResourceBuilder {
   factory SupplyDeliveryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyDeliveryBuilder.fromJson(json);
     } else {
@@ -1070,10 +1075,13 @@ class SupplyDeliveryBuilder extends DomainResourceBuilder {
       patient: patient ?? this.patient,
       type: type ?? this.type,
       suppliedItem: suppliedItem ?? this.suppliedItem,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXSupplyDeliveryBuilder>(
+              'SupplyDeliveryBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       supplier: supplier ?? this.supplier,
       destination: destination ?? this.destination,
@@ -1237,7 +1245,9 @@ class SupplyDeliverySuppliedItemBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? itemCodeableConcept,
     ReferenceBuilder? itemReference,
     super.disallowExtensions,
-  })  : itemX = itemX ?? itemCodeableConcept ?? itemReference,
+  })  : itemX = singleChoice<ItemXSupplyDeliverySuppliedItemBuilder>(
+            'SupplyDeliverySuppliedItemBuilder.item[x]',
+            [itemX, itemCodeableConcept, itemReference]),
         super(
           objectPath: 'SupplyDelivery.suppliedItem',
         );
@@ -1327,7 +1337,7 @@ class SupplyDeliverySuppliedItemBuilder extends BackboneElementBuilder {
   factory SupplyDeliverySuppliedItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyDeliverySuppliedItemBuilder.fromJson(json);
     } else {
@@ -1683,7 +1693,10 @@ class SupplyDeliverySuppliedItemBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       quantity: quantity ?? this.quantity,
-      itemX: itemX ?? itemCodeableConcept ?? itemReference ?? this.itemX,
+      itemX: singleChoice<ItemXSupplyDeliverySuppliedItemBuilder>(
+              'SupplyDeliverySuppliedItemBuilder.item[x]',
+              [itemX, itemCodeableConcept, itemReference]) ??
+          this.itemX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

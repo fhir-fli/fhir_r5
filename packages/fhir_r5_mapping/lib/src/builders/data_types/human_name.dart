@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:fhir_r5/fhir_r5.dart' show HumanName, yamlMapToJson, yamlToJson;
+import 'package:fhir_r5/fhir_r5.dart'
+    show HumanName, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -138,7 +139,7 @@ class HumanNameBuilder extends DataTypeBuilder
   factory HumanNameBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HumanNameBuilder.fromJson(json);
     } else {

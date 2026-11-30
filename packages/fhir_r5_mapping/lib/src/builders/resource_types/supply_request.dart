@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         SupplyRequest,
         SupplyRequestParameter,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -45,10 +47,13 @@ class SupplyRequestBuilder extends DomainResourceBuilder {
     this.reason,
     this.deliverFrom,
     this.deliverTo,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXSupplyRequestBuilder>(
+            'SupplyRequestBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'SupplyRequest',
           resourceType: R5ResourceType.SupplyRequest,
@@ -279,7 +284,7 @@ class SupplyRequestBuilder extends DomainResourceBuilder {
   factory SupplyRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyRequestBuilder.fromJson(json);
     } else {
@@ -1271,10 +1276,13 @@ class SupplyRequestBuilder extends DomainResourceBuilder {
       item: item ?? this.item,
       quantity: quantity ?? this.quantity,
       parameter: parameter ?? this.parameter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXSupplyRequestBuilder>(
+              'SupplyRequestBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       authoredOn: authoredOn ?? this.authoredOn,
       requester: requester ?? this.requester,
@@ -1474,11 +1482,14 @@ class SupplyRequestParameterBuilder extends BackboneElementBuilder {
     RangeBuilder? valueRange,
     FhirBooleanBuilder? valueBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueQuantity ??
-            valueRange ??
-            valueBoolean,
+  })  : valueX = singleChoice<ValueXSupplyRequestParameterBuilder>(
+            'SupplyRequestParameterBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueQuantity,
+          valueRange,
+          valueBoolean
+        ]),
         super(
           objectPath: 'SupplyRequest.parameter',
         );
@@ -1569,7 +1580,7 @@ class SupplyRequestParameterBuilder extends BackboneElementBuilder {
   factory SupplyRequestParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SupplyRequestParameterBuilder.fromJson(json);
     } else {
@@ -1978,11 +1989,14 @@ class SupplyRequestParameterBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueQuantity ??
-          valueRange ??
-          valueBoolean ??
+      valueX: singleChoice<ValueXSupplyRequestParameterBuilder>(
+              'SupplyRequestParameterBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueQuantity,
+            valueRange,
+            valueBoolean
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

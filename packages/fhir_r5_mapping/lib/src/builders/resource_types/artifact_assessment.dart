@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ArtifactAssessment,
         ArtifactAssessmentContent,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -42,9 +44,12 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
     this.content,
     this.workflowStatus,
     this.disposition,
-  })  : citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
-        artifactX =
-            artifactX ?? artifactReference ?? artifactCanonical ?? artifactUri,
+  })  : citeAsX = singleChoice<CiteAsXArtifactAssessmentBuilder>(
+            'ArtifactAssessmentBuilder.citeAs[x]',
+            [citeAsX, citeAsReference, citeAsMarkdown]),
+        artifactX = singleChoice<ArtifactXArtifactAssessmentBuilder>(
+            'ArtifactAssessmentBuilder.artifact[x]',
+            [artifactX, artifactReference, artifactCanonical, artifactUri]),
         super(
           objectPath: 'ArtifactAssessment',
           resourceType: R5ResourceType.ArtifactAssessment,
@@ -237,7 +242,7 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
   factory ArtifactAssessmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentBuilder.fromJson(json);
     } else {
@@ -1193,15 +1198,17 @@ class ArtifactAssessmentBuilder extends DomainResourceBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       identifier: identifier ?? this.identifier,
       title: title ?? this.title,
-      citeAsX: citeAsX ?? citeAsReference ?? citeAsMarkdown ?? this.citeAsX,
+      citeAsX: singleChoice<CiteAsXArtifactAssessmentBuilder>(
+              'ArtifactAssessmentBuilder.citeAs[x]',
+              [citeAsX, citeAsReference, citeAsMarkdown]) ??
+          this.citeAsX,
       date: date ?? this.date,
       copyright: copyright ?? this.copyright,
       approvalDate: approvalDate ?? this.approvalDate,
       lastReviewDate: lastReviewDate ?? this.lastReviewDate,
-      artifactX: artifactX ??
-          artifactReference ??
-          artifactCanonical ??
-          artifactUri ??
+      artifactX: singleChoice<ArtifactXArtifactAssessmentBuilder>(
+              'ArtifactAssessmentBuilder.artifact[x]',
+              [artifactX, artifactReference, artifactCanonical, artifactUri]) ??
           this.artifactX,
       content: content ?? this.content,
       workflowStatus: workflowStatus ?? this.workflowStatus,
@@ -1518,7 +1525,7 @@ class ArtifactAssessmentContentBuilder extends BackboneElementBuilder {
   factory ArtifactAssessmentContentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentContentBuilder.fromJson(json);
     } else {

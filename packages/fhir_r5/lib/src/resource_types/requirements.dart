@@ -12,7 +12,7 @@ class Requirements extends CanonicalResource {
   /// Primary constructor for
   /// [Requirements]
 
-  const Requirements({
+  Requirements({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,9 +44,12 @@ class Requirements extends CanonicalResource {
     this.reference,
     this.actor,
     this.statement,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXRequirements>(
+            'Requirements.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.Requirements,
         );
@@ -253,7 +256,7 @@ class Requirements extends CanonicalResource {
   factory Requirements.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Requirements.fromJson(json);
     } else {
@@ -1040,7 +1043,7 @@ class RequirementsStatement extends BackboneElement {
   factory RequirementsStatement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequirementsStatement.fromJson(json);
     } else {

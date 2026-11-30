@@ -13,7 +13,7 @@ class ValueSet extends MetadataResource {
   /// Primary constructor for
   /// [ValueSet]
 
-  const ValueSet({
+  ValueSet({
     super.id,
     super.meta,
     super.implicitRules,
@@ -54,9 +54,12 @@ class ValueSet extends MetadataResource {
     this.compose,
     this.expansion,
     this.scope,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXValueSet>(
+            'ValueSet.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.ValueSet,
         );
@@ -317,7 +320,7 @@ class ValueSet extends MetadataResource {
   factory ValueSet.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSet.fromJson(json);
     } else {
@@ -1217,7 +1220,7 @@ class ValueSetCompose extends BackboneElement {
   factory ValueSetCompose.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetCompose.fromJson(json);
     } else {
@@ -1616,7 +1619,7 @@ class ValueSetInclude extends BackboneElement {
   factory ValueSetInclude.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetInclude.fromJson(json);
     } else {
@@ -2015,7 +2018,7 @@ class ValueSetConcept extends BackboneElement {
   factory ValueSetConcept.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetConcept.fromJson(json);
     } else {
@@ -2355,7 +2358,7 @@ class ValueSetDesignation extends BackboneElement {
   factory ValueSetDesignation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetDesignation.fromJson(json);
     } else {
@@ -2704,7 +2707,7 @@ class ValueSetFilter extends BackboneElement {
   factory ValueSetFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetFilter.fromJson(json);
     } else {
@@ -3070,7 +3073,7 @@ class ValueSetExpansion extends BackboneElement {
   factory ValueSetExpansion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetExpansion.fromJson(json);
     } else {
@@ -3424,7 +3427,7 @@ class ValueSetParameter extends BackboneElement {
   /// Primary constructor for
   /// [ValueSetParameter]
 
-  const ValueSetParameter({
+  ValueSetParameter({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3438,14 +3441,17 @@ class ValueSetParameter extends BackboneElement {
     FhirCode? valueCode,
     FhirDateTime? valueDateTime,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueDecimal ??
-            valueUri ??
-            valueCode ??
-            valueDateTime,
+  })  : valueX = singleChoice<ValueXValueSetParameter>(
+            'ValueSetParameter.value[x]', [
+          valueX,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueDecimal,
+          valueUri,
+          valueCode,
+          valueDateTime
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3522,7 +3528,7 @@ class ValueSetParameter extends BackboneElement {
   factory ValueSetParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetParameter.fromJson(json);
     } else {
@@ -3883,7 +3889,7 @@ class ValueSetProperty extends BackboneElement {
   factory ValueSetProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetProperty.fromJson(json);
     } else {
@@ -4235,7 +4241,7 @@ class ValueSetContains extends BackboneElement {
   factory ValueSetContains.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetContains.fromJson(json);
     } else {
@@ -4702,7 +4708,7 @@ class ValueSetProperty1 extends BackboneElement {
   factory ValueSetProperty1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetProperty1.fromJson(json);
     } else {
@@ -5080,7 +5086,7 @@ class ValueSetSubProperty extends BackboneElement {
   factory ValueSetSubProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetSubProperty.fromJson(json);
     } else {
@@ -5433,7 +5439,7 @@ class ValueSetScope extends BackboneElement {
   factory ValueSetScope.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ValueSetScope.fromJson(json);
     } else {

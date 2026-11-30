@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         HealthcareService,
         HealthcareServiceEligibility,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -357,7 +359,7 @@ class HealthcareServiceBuilder extends DomainResourceBuilder {
   factory HealthcareServiceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceBuilder.fromJson(json);
     } else {
@@ -1885,7 +1887,7 @@ class HealthcareServiceEligibilityBuilder extends BackboneElementBuilder {
   factory HealthcareServiceEligibilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return HealthcareServiceEligibilityBuilder.fromJson(json);
     } else {

@@ -11,6 +11,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         InsurancePlanPlan,
         InsurancePlanSpecificCost,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -269,7 +271,7 @@ class InsurancePlanBuilder extends DomainResourceBuilder {
   factory InsurancePlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBuilder.fromJson(json);
     } else {
@@ -1450,7 +1452,7 @@ class InsurancePlanCoverageBuilder extends BackboneElementBuilder {
   factory InsurancePlanCoverageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanCoverageBuilder.fromJson(json);
     } else {
@@ -1955,7 +1957,7 @@ class InsurancePlanBenefitBuilder extends BackboneElementBuilder {
   factory InsurancePlanBenefitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBenefitBuilder.fromJson(json);
     } else {
@@ -2450,7 +2452,7 @@ class InsurancePlanLimitBuilder extends BackboneElementBuilder {
   factory InsurancePlanLimitBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanLimitBuilder.fromJson(json);
     } else {
@@ -2941,7 +2943,7 @@ class InsurancePlanPlanBuilder extends BackboneElementBuilder {
   factory InsurancePlanPlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanPlanBuilder.fromJson(json);
     } else {
@@ -3573,7 +3575,7 @@ class InsurancePlanGeneralCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanGeneralCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanGeneralCostBuilder.fromJson(json);
     } else {
@@ -4119,7 +4121,7 @@ class InsurancePlanSpecificCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanSpecificCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanSpecificCostBuilder.fromJson(json);
     } else {
@@ -4577,7 +4579,7 @@ class InsurancePlanBenefit1Builder extends BackboneElementBuilder {
   factory InsurancePlanBenefit1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanBenefit1Builder.fromJson(json);
     } else {
@@ -5048,7 +5050,7 @@ class InsurancePlanCostBuilder extends BackboneElementBuilder {
   factory InsurancePlanCostBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return InsurancePlanCostBuilder.fromJson(json);
     } else {

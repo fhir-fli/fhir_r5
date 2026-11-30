@@ -11,7 +11,7 @@ class TestScript extends CanonicalResource {
   /// Primary constructor for
   /// [TestScript]
 
-  const TestScript({
+  TestScript({
     super.id,
     super.meta,
     super.implicitRules,
@@ -49,9 +49,12 @@ class TestScript extends CanonicalResource {
     this.setup,
     this.test,
     this.teardown,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXTestScript>(
+            'TestScript.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.TestScript,
         );
@@ -298,7 +301,7 @@ class TestScript extends CanonicalResource {
   factory TestScript.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScript.fromJson(json);
     } else {
@@ -1159,7 +1162,7 @@ class TestScriptOrigin extends BackboneElement {
   factory TestScriptOrigin.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptOrigin.fromJson(json);
     } else {
@@ -1485,7 +1488,7 @@ class TestScriptDestination extends BackboneElement {
   factory TestScriptDestination.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptDestination.fromJson(json);
     } else {
@@ -1810,7 +1813,7 @@ class TestScriptMetadata extends BackboneElement {
   factory TestScriptMetadata.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptMetadata.fromJson(json);
     } else {
@@ -2112,7 +2115,7 @@ class TestScriptLink extends BackboneElement {
   factory TestScriptLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptLink.fromJson(json);
     } else {
@@ -2445,7 +2448,7 @@ class TestScriptCapability extends BackboneElement {
   factory TestScriptCapability.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptCapability.fromJson(json);
     } else {
@@ -2851,7 +2854,7 @@ class TestScriptScope extends BackboneElement {
   factory TestScriptScope.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptScope.fromJson(json);
     } else {
@@ -3186,7 +3189,7 @@ class TestScriptFixture extends BackboneElement {
   factory TestScriptFixture.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptFixture.fromJson(json);
     } else {
@@ -3548,7 +3551,7 @@ class TestScriptVariable extends BackboneElement {
   factory TestScriptVariable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptVariable.fromJson(json);
     } else {
@@ -3967,7 +3970,7 @@ class TestScriptSetup extends BackboneElement {
   factory TestScriptSetup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptSetup.fromJson(json);
     } else {
@@ -4249,7 +4252,7 @@ class TestScriptAction extends BackboneElement {
   factory TestScriptAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptAction.fromJson(json);
     } else {
@@ -4645,7 +4648,7 @@ class TestScriptOperation extends BackboneElement {
   factory TestScriptOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptOperation.fromJson(json);
     } else {
@@ -5243,7 +5246,7 @@ class TestScriptRequestHeader extends BackboneElement {
   factory TestScriptRequestHeader.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptRequestHeader.fromJson(json);
     } else {
@@ -5684,7 +5687,7 @@ class TestScriptAssert extends BackboneElement {
   factory TestScriptAssert.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptAssert.fromJson(json);
     } else {
@@ -6373,7 +6376,7 @@ class TestScriptRequirement extends BackboneElement {
   /// Primary constructor for
   /// [TestScriptRequirement]
 
-  const TestScriptRequirement({
+  TestScriptRequirement({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -6381,7 +6384,8 @@ class TestScriptRequirement extends BackboneElement {
     FhirUri? linkUri,
     FhirCanonical? linkCanonical,
     super.disallowExtensions,
-  })  : linkX = linkX ?? linkUri ?? linkCanonical,
+  })  : linkX = singleChoice<LinkXTestScriptRequirement>(
+            'TestScriptRequirement.link[x]', [linkX, linkUri, linkCanonical]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -6448,7 +6452,7 @@ class TestScriptRequirement extends BackboneElement {
   factory TestScriptRequirement.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptRequirement.fromJson(json);
     } else {
@@ -6763,7 +6767,7 @@ class TestScriptTest extends BackboneElement {
   factory TestScriptTest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptTest.fromJson(json);
     } else {
@@ -7085,7 +7089,7 @@ class TestScriptAction1 extends BackboneElement {
   factory TestScriptAction1.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptAction1.fromJson(json);
     } else {
@@ -7386,7 +7390,7 @@ class TestScriptTeardown extends BackboneElement {
   factory TestScriptTeardown.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptTeardown.fromJson(json);
     } else {
@@ -7662,7 +7666,7 @@ class TestScriptAction2 extends BackboneElement {
   factory TestScriptAction2.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestScriptAction2.fromJson(json);
     } else {

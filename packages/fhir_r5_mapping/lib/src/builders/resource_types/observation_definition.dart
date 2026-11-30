@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ObservationDefinitionComponent,
         ObservationDefinitionQualifiedValue,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -65,9 +67,13 @@ class ObservationDefinitionBuilder extends MetadataResourceBuilder {
     this.qualifiedValue,
     this.hasMember,
     this.component,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXObservationDefinitionBuilder>(
+                'ObservationDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'ObservationDefinition',
           resourceType: R5ResourceType.ObservationDefinition,
@@ -449,7 +455,7 @@ class ObservationDefinitionBuilder extends MetadataResourceBuilder {
   factory ObservationDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionBuilder.fromJson(json);
     } else {
@@ -2255,10 +2261,14 @@ class ObservationDefinitionBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXObservationDefinitionBuilder>(
+                  'ObservationDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2769,7 +2779,7 @@ class ObservationDefinitionQualifiedValueBuilder
   factory ObservationDefinitionQualifiedValueBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionQualifiedValueBuilder.fromJson(json);
     } else {
@@ -3677,7 +3687,7 @@ class ObservationDefinitionComponentBuilder extends BackboneElementBuilder {
   factory ObservationDefinitionComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ObservationDefinitionComponentBuilder.fromJson(json);
     } else {

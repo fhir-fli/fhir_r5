@@ -1,6 +1,11 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show VirtualServiceDetail, yamlMapToJson, yamlToJson;
+    show
+        VirtualServiceDetail,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -24,11 +29,14 @@ class VirtualServiceDetailBuilder extends DataTypeBuilder {
     this.sessionKey,
     super.disallowExtensions,
     super.objectPath = 'VirtualServiceDetailBuilder',
-  }) : addressX = addressX ??
-            addressUrl ??
-            addressString ??
-            addressContactPoint ??
-            addressExtendedContactDetail;
+  }) : addressX = singleChoice<AddressXVirtualServiceDetailBuilder>(
+            'VirtualServiceDetailBuilder.address[x]', [
+          addressX,
+          addressUrl,
+          addressString,
+          addressContactPoint,
+          addressExtendedContactDetail
+        ]);
 
   /// An empty constructor for partial usage.
   /// For Builder classes, no fields are required
@@ -125,7 +133,7 @@ class VirtualServiceDetailBuilder extends DataTypeBuilder {
   factory VirtualServiceDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return VirtualServiceDetailBuilder.fromJson(json);
     } else {
@@ -655,11 +663,14 @@ class VirtualServiceDetailBuilder extends DataTypeBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       channelType: channelType ?? this.channelType,
-      addressX: addressX ??
-          addressUrl ??
-          addressString ??
-          addressContactPoint ??
-          addressExtendedContactDetail ??
+      addressX: singleChoice<AddressXVirtualServiceDetailBuilder>(
+              'VirtualServiceDetailBuilder.address[x]', [
+            addressX,
+            addressUrl,
+            addressString,
+            addressContactPoint,
+            addressExtendedContactDetail
+          ]) ??
           this.addressX,
       additionalInfo: additionalInfo ?? this.additionalInfo,
       maxParticipants: maxParticipants ?? this.maxParticipants,

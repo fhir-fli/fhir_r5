@@ -229,7 +229,7 @@ class ImagingSelection extends DomainResource {
   factory ImagingSelection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelection.fromJson(json);
     } else {
@@ -913,7 +913,7 @@ class ImagingSelectionPerformer extends BackboneElement {
   factory ImagingSelectionPerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionPerformer.fromJson(json);
     } else {
@@ -1245,7 +1245,7 @@ class ImagingSelectionInstance extends BackboneElement {
   factory ImagingSelectionInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionInstance.fromJson(json);
     } else {
@@ -1637,7 +1637,7 @@ class ImagingSelectionImageRegion2D extends BackboneElement {
   factory ImagingSelectionImageRegion2D.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionImageRegion2D.fromJson(json);
     } else {
@@ -1944,7 +1944,7 @@ class ImagingSelectionImageRegion3D extends BackboneElement {
   factory ImagingSelectionImageRegion3D.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionImageRegion3D.fromJson(json);
     } else {
