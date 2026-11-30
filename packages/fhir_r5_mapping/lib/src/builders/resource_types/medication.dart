@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         MedicationBatch,
         MedicationIngredient,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -207,7 +209,7 @@ class MedicationBuilder extends DomainResourceBuilder {
   factory MedicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationBuilder.fromJson(json);
     } else {
@@ -1025,10 +1027,13 @@ class MedicationIngredientBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? strengthCodeableConcept,
     QuantityBuilder? strengthQuantity,
     super.disallowExtensions,
-  })  : strengthX = strengthX ??
-            strengthRatio ??
-            strengthCodeableConcept ??
-            strengthQuantity,
+  })  : strengthX = singleChoice<StrengthXMedicationIngredientBuilder>(
+            'MedicationIngredientBuilder.strength[x]', [
+          strengthX,
+          strengthRatio,
+          strengthCodeableConcept,
+          strengthQuantity
+        ]),
         super(
           objectPath: 'Medication.ingredient',
         );
@@ -1126,7 +1131,7 @@ class MedicationIngredientBuilder extends BackboneElementBuilder {
   factory MedicationIngredientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationIngredientBuilder.fromJson(json);
     } else {
@@ -1552,10 +1557,13 @@ class MedicationIngredientBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       item: item ?? this.item,
       isActive: isActive ?? this.isActive,
-      strengthX: strengthX ??
-          strengthRatio ??
-          strengthCodeableConcept ??
-          strengthQuantity ??
+      strengthX: singleChoice<StrengthXMedicationIngredientBuilder>(
+              'MedicationIngredientBuilder.strength[x]', [
+            strengthX,
+            strengthRatio,
+            strengthCodeableConcept,
+            strengthQuantity
+          ]) ??
           this.strengthX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -1721,7 +1729,7 @@ class MedicationBatchBuilder extends BackboneElementBuilder {
   factory MedicationBatchBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationBatchBuilder.fromJson(json);
     } else {

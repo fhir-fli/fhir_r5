@@ -1,6 +1,6 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show Attachment, yamlMapToJson, yamlToJson;
+    show Attachment, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -201,7 +201,7 @@ class AttachmentBuilder extends DataTypeBuilder
   factory AttachmentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AttachmentBuilder.fromJson(json);
     } else {

@@ -1,6 +1,11 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show CodeableConcept, yamlMapToJson, yamlToJson;
+    show
+        CodeableConcept,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -186,7 +191,7 @@ class CodeableConceptBuilder extends DataTypeBuilder
   factory CodeableConceptBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodeableConceptBuilder.fromJson(json);
     } else {

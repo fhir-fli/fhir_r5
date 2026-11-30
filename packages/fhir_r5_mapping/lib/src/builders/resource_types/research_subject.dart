@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         ResearchSubject,
         ResearchSubjectProgress,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -212,7 +214,7 @@ class ResearchSubjectBuilder extends DomainResourceBuilder {
   factory ResearchSubjectBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectBuilder.fromJson(json);
     } else {
@@ -1164,7 +1166,7 @@ class ResearchSubjectProgressBuilder extends BackboneElementBuilder {
   factory ResearchSubjectProgressBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectProgressBuilder.fromJson(json);
     } else {

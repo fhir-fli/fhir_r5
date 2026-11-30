@@ -7,6 +7,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         OperationDefinitionParameter,
         OperationDefinitionReferencedFrom,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -60,9 +62,13 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
     this.outputProfile,
     this.parameter,
     this.overload,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXOperationDefinitionBuilder>(
+                'OperationDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'OperationDefinition',
           resourceType: R5ResourceType.OperationDefinition,
@@ -387,7 +393,7 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
   factory OperationDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionBuilder.fromJson(json);
     } else {
@@ -1976,10 +1982,14 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXOperationDefinitionBuilder>(
+                  'OperationDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2453,7 +2463,7 @@ class OperationDefinitionParameterBuilder extends BackboneElementBuilder {
   factory OperationDefinitionParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionParameterBuilder.fromJson(json);
     } else {
@@ -3527,7 +3537,7 @@ class OperationDefinitionBindingBuilder extends BackboneElementBuilder {
   factory OperationDefinitionBindingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionBindingBuilder.fromJson(json);
     } else {
@@ -4004,7 +4014,7 @@ class OperationDefinitionReferencedFromBuilder extends BackboneElementBuilder {
   factory OperationDefinitionReferencedFromBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionReferencedFromBuilder.fromJson(json);
     } else {
@@ -4478,7 +4488,7 @@ class OperationDefinitionOverloadBuilder extends BackboneElementBuilder {
   factory OperationDefinitionOverloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return OperationDefinitionOverloadBuilder.fromJson(json);
     } else {

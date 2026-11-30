@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         EndpointPayload,
         FhirEndpoint,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -243,7 +245,7 @@ class FhirEndpointBuilder extends DomainResourceBuilder {
   factory FhirEndpointBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirEndpointBuilder.fromJson(json);
     } else {
@@ -1341,7 +1343,7 @@ class EndpointPayloadBuilder extends BackboneElementBuilder {
   factory EndpointPayloadBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EndpointPayloadBuilder.fromJson(json);
     } else {

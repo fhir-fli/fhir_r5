@@ -1,6 +1,6 @@
 import 'dart:convert';
 
-import 'package:fhir_r5/fhir_r5.dart' show R5ResourceType;
+import 'package:fhir_r5/fhir_r5.dart' show R5ResourceType, fhirJsonDecode;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -116,7 +116,7 @@ abstract class DomainResourceBuilder extends ResourceBuilder {
   /// Convenience method to avoid the json Encoding/Decoding normally required
   /// to get data from a [String]
   static DomainResourceBuilder fromJsonString(String source) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResourceBuilder.fromJson(json) as DomainResourceBuilder;
     } else {

@@ -10,7 +10,7 @@ class ConditionDefinition extends MetadataResource {
   /// Primary constructor for
   /// [ConditionDefinition]
 
-  const ConditionDefinition({
+  ConditionDefinition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -50,9 +50,12 @@ class ConditionDefinition extends MetadataResource {
     this.team,
     this.questionnaire,
     this.plan,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXConditionDefinition>(
+            'ConditionDefinition.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.ConditionDefinition,
         );
@@ -309,7 +312,7 @@ class ConditionDefinition extends MetadataResource {
   factory ConditionDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinition.fromJson(json);
     } else {
@@ -1191,7 +1194,7 @@ class ConditionDefinitionObservation extends BackboneElement {
   factory ConditionDefinitionObservation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionObservation.fromJson(json);
     } else {
@@ -1495,7 +1498,7 @@ class ConditionDefinitionMedication extends BackboneElement {
   factory ConditionDefinitionMedication.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionMedication.fromJson(json);
     } else {
@@ -1723,7 +1726,7 @@ class ConditionDefinitionPrecondition extends BackboneElement {
   /// Primary constructor for
   /// [ConditionDefinitionPrecondition]
 
-  const ConditionDefinitionPrecondition({
+  ConditionDefinitionPrecondition({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1733,7 +1736,9 @@ class ConditionDefinitionPrecondition extends BackboneElement {
     CodeableConcept? valueCodeableConcept,
     Quantity? valueQuantity,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity,
+  })  : valueX = singleChoice<ValueXConditionDefinitionPrecondition>(
+            'ConditionDefinitionPrecondition.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1811,7 +1816,7 @@ class ConditionDefinitionPrecondition extends BackboneElement {
   factory ConditionDefinitionPrecondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionPrecondition.fromJson(json);
     } else {
@@ -2152,7 +2157,7 @@ class ConditionDefinitionQuestionnaire extends BackboneElement {
   factory ConditionDefinitionQuestionnaire.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionQuestionnaire.fromJson(json);
     } else {
@@ -2452,7 +2457,7 @@ class ConditionDefinitionPlan extends BackboneElement {
   factory ConditionDefinitionPlan.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionDefinitionPlan.fromJson(json);
     } else {

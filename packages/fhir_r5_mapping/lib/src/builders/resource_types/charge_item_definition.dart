@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ChargeItemDefinitionApplicability,
         ChargeItemDefinitionPropertyGroup,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -57,9 +59,13 @@ class ChargeItemDefinitionBuilder extends MetadataResourceBuilder {
     this.instance,
     this.applicability,
     this.propertyGroup,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXChargeItemDefinitionBuilder>(
+                'ChargeItemDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'ChargeItemDefinition',
           resourceType: R5ResourceType.ChargeItemDefinition,
@@ -357,7 +363,7 @@ class ChargeItemDefinitionBuilder extends MetadataResourceBuilder {
   factory ChargeItemDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionBuilder.fromJson(json);
     } else {
@@ -1809,10 +1815,14 @@ class ChargeItemDefinitionBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXChargeItemDefinitionBuilder>(
+                  'ChargeItemDefinitionBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       derivedFromUri: derivedFromUri ?? this.derivedFromUri,
@@ -2175,7 +2185,7 @@ class ChargeItemDefinitionApplicabilityBuilder extends BackboneElementBuilder {
   factory ChargeItemDefinitionApplicabilityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionApplicabilityBuilder.fromJson(json);
     } else {
@@ -2668,7 +2678,7 @@ class ChargeItemDefinitionPropertyGroupBuilder extends BackboneElementBuilder {
   factory ChargeItemDefinitionPropertyGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemDefinitionPropertyGroupBuilder.fromJson(json);
     } else {

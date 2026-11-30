@@ -13,7 +13,7 @@ class TerminologyCapabilities extends CanonicalResource {
   /// Primary constructor for
   /// [TerminologyCapabilities]
 
-  const TerminologyCapabilities({
+  TerminologyCapabilities({
     super.id,
     super.meta,
     super.implicitRules,
@@ -51,9 +51,13 @@ class TerminologyCapabilities extends CanonicalResource {
     this.validateCode,
     this.translation,
     this.closure,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXTerminologyCapabilities>(
+                'TerminologyCapabilities.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.TerminologyCapabilities,
         );
@@ -291,7 +295,7 @@ class TerminologyCapabilities extends CanonicalResource {
   factory TerminologyCapabilities.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilities.fromJson(json);
     } else {
@@ -1154,7 +1158,7 @@ class TerminologyCapabilitiesSoftware extends BackboneElement {
   factory TerminologyCapabilitiesSoftware.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesSoftware.fromJson(json);
     } else {
@@ -1458,7 +1462,7 @@ class TerminologyCapabilitiesImplementation extends BackboneElement {
   factory TerminologyCapabilitiesImplementation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesImplementation.fromJson(json);
     } else {
@@ -1778,7 +1782,7 @@ class TerminologyCapabilitiesCodeSystem extends BackboneElement {
   factory TerminologyCapabilitiesCodeSystem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesCodeSystem.fromJson(json);
     } else {
@@ -2147,7 +2151,7 @@ class TerminologyCapabilitiesVersion extends BackboneElement {
   factory TerminologyCapabilitiesVersion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesVersion.fromJson(json);
     } else {
@@ -2528,7 +2532,7 @@ class TerminologyCapabilitiesFilter extends BackboneElement {
   factory TerminologyCapabilitiesFilter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesFilter.fromJson(json);
     } else {
@@ -2849,7 +2853,7 @@ class TerminologyCapabilitiesExpansion extends BackboneElement {
   factory TerminologyCapabilitiesExpansion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesExpansion.fromJson(json);
     } else {
@@ -3210,7 +3214,7 @@ class TerminologyCapabilitiesParameter extends BackboneElement {
   factory TerminologyCapabilitiesParameter.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesParameter.fromJson(json);
     } else {
@@ -3508,7 +3512,7 @@ class TerminologyCapabilitiesValidateCode extends BackboneElement {
   factory TerminologyCapabilitiesValidateCode.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesValidateCode.fromJson(json);
     } else {
@@ -3787,7 +3791,7 @@ class TerminologyCapabilitiesTranslation extends BackboneElement {
   factory TerminologyCapabilitiesTranslation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesTranslation.fromJson(json);
     } else {
@@ -4065,7 +4069,7 @@ class TerminologyCapabilitiesClosure extends BackboneElement {
   factory TerminologyCapabilitiesClosure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesClosure.fromJson(json);
     } else {

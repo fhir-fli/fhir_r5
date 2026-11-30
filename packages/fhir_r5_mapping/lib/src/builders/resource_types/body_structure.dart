@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         BodyStructureDistanceFromLandmark,
         BodyStructureIncludedStructure,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -211,7 +213,7 @@ class BodyStructureBuilder extends DomainResourceBuilder {
   factory BodyStructureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureBuilder.fromJson(json);
     } else {
@@ -1129,7 +1131,7 @@ class BodyStructureIncludedStructureBuilder extends BackboneElementBuilder {
   factory BodyStructureIncludedStructureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureIncludedStructureBuilder.fromJson(json);
     } else {
@@ -1732,7 +1734,7 @@ class BodyStructureBodyLandmarkOrientationBuilder
   factory BodyStructureBodyLandmarkOrientationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureBodyLandmarkOrientationBuilder.fromJson(json);
     } else {
@@ -2289,7 +2291,7 @@ class BodyStructureDistanceFromLandmarkBuilder extends BackboneElementBuilder {
   factory BodyStructureDistanceFromLandmarkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BodyStructureDistanceFromLandmarkBuilder.fromJson(json);
     } else {

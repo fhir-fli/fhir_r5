@@ -1,6 +1,13 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show Linkage, LinkageItem, R5ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Linkage,
+        LinkageItem,
+        R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -155,7 +162,7 @@ class LinkageBuilder extends DomainResourceBuilder {
   factory LinkageBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LinkageBuilder.fromJson(json);
     } else {
@@ -840,7 +847,7 @@ class LinkageItemBuilder extends BackboneElementBuilder {
   factory LinkageItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return LinkageItemBuilder.fromJson(json);
     } else {

@@ -8,6 +8,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         AuditEventOutcome,
         AuditEventSource,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -45,7 +47,9 @@ class AuditEventBuilder extends DomainResourceBuilder {
     this.agent,
     this.source,
     this.entity,
-  })  : occurredX = occurredX ?? occurredPeriod ?? occurredDateTime,
+  })  : occurredX = singleChoice<OccurredXAuditEventBuilder>(
+            'AuditEventBuilder.occurred[x]',
+            [occurredX, occurredPeriod, occurredDateTime]),
         super(
           objectPath: 'AuditEvent',
           resourceType: R5ResourceType.AuditEvent,
@@ -265,7 +269,7 @@ class AuditEventBuilder extends DomainResourceBuilder {
   factory AuditEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventBuilder.fromJson(json);
     } else {
@@ -1173,8 +1177,10 @@ class AuditEventBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       action: action ?? this.action,
       severity: severity ?? this.severity,
-      occurredX:
-          occurredX ?? occurredPeriod ?? occurredDateTime ?? this.occurredX,
+      occurredX: singleChoice<OccurredXAuditEventBuilder>(
+              'AuditEventBuilder.occurred[x]',
+              [occurredX, occurredPeriod, occurredDateTime]) ??
+          this.occurredX,
       recorded: recorded ?? this.recorded,
       outcome: outcome ?? this.outcome,
       authorization: authorization ?? this.authorization,
@@ -1451,7 +1457,7 @@ class AuditEventOutcomeBuilder extends BackboneElementBuilder {
   factory AuditEventOutcomeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventOutcomeBuilder.fromJson(json);
     } else {
@@ -1826,7 +1832,9 @@ class AuditEventAgentBuilder extends BackboneElementBuilder {
     FhirStringBuilder? networkString,
     this.authorization,
     super.disallowExtensions,
-  })  : networkX = networkX ?? networkReference ?? networkUri ?? networkString,
+  })  : networkX = singleChoice<NetworkXAuditEventAgentBuilder>(
+            'AuditEventAgentBuilder.network[x]',
+            [networkX, networkReference, networkUri, networkString]),
         super(
           objectPath: 'AuditEvent.agent',
         );
@@ -1961,7 +1969,7 @@ class AuditEventAgentBuilder extends BackboneElementBuilder {
   factory AuditEventAgentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventAgentBuilder.fromJson(json);
     } else {
@@ -2579,10 +2587,9 @@ class AuditEventAgentBuilder extends BackboneElementBuilder {
       requestor: requestor ?? this.requestor,
       location: location ?? this.location,
       policy: policy ?? this.policy,
-      networkX: networkX ??
-          networkReference ??
-          networkUri ??
-          networkString ??
+      networkX: singleChoice<NetworkXAuditEventAgentBuilder>(
+              'AuditEventAgentBuilder.network[x]',
+              [networkX, networkReference, networkUri, networkString]) ??
           this.networkX,
       authorization: authorization ?? this.authorization,
     )..objectPath = newObjectPath;
@@ -2792,7 +2799,7 @@ class AuditEventSourceBuilder extends BackboneElementBuilder {
   factory AuditEventSourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventSourceBuilder.fromJson(json);
     } else {
@@ -3317,7 +3324,7 @@ class AuditEventEntityBuilder extends BackboneElementBuilder {
   factory AuditEventEntityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventEntityBuilder.fromJson(json);
     } else {
@@ -3862,18 +3869,21 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
     PeriodBuilder? valuePeriod,
     FhirBase64BinaryBuilder? valueBase64Binary,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueQuantity ??
-            valueCodeableConcept ??
-            valueString ??
-            valueBoolean ??
-            valueInteger ??
-            valueRange ??
-            valueRatio ??
-            valueTime ??
-            valueDateTime ??
-            valuePeriod ??
-            valueBase64Binary,
+  })  : valueX = singleChoice<ValueXAuditEventDetailBuilder>(
+            'AuditEventDetailBuilder.value[x]', [
+          valueX,
+          valueQuantity,
+          valueCodeableConcept,
+          valueString,
+          valueBoolean,
+          valueInteger,
+          valueRange,
+          valueRatio,
+          valueTime,
+          valueDateTime,
+          valuePeriod,
+          valueBase64Binary
+        ]),
         super(
           objectPath: 'AuditEvent.entity.detail',
         );
@@ -3973,7 +3983,7 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
   factory AuditEventDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventDetailBuilder.fromJson(json);
     } else {
@@ -4586,18 +4596,21 @@ class AuditEventDetailBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueQuantity ??
-          valueCodeableConcept ??
-          valueString ??
-          valueBoolean ??
-          valueInteger ??
-          valueRange ??
-          valueRatio ??
-          valueTime ??
-          valueDateTime ??
-          valuePeriod ??
-          valueBase64Binary ??
+      valueX: singleChoice<ValueXAuditEventDetailBuilder>(
+              'AuditEventDetailBuilder.value[x]', [
+            valueX,
+            valueQuantity,
+            valueCodeableConcept,
+            valueString,
+            valueBoolean,
+            valueInteger,
+            valueRange,
+            valueRatio,
+            valueTime,
+            valueDateTime,
+            valuePeriod,
+            valueBase64Binary
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

@@ -10,7 +10,7 @@ class Measure extends MetadataResource {
   /// Primary constructor for
   /// [Measure]
 
-  const Measure({
+  Measure({
     super.id,
     super.meta,
     super.implicitRules,
@@ -68,10 +68,14 @@ class Measure extends MetadataResource {
     this.guidance,
     this.group,
     this.supplementalData,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXMeasure>(
+            'Measure.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        subjectX = singleChoice<SubjectXMeasure>('Measure.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super(
           resourceType: R5ResourceType.Measure,
         );
@@ -417,7 +421,7 @@ class Measure extends MetadataResource {
   factory Measure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Measure.fromJson(json);
     } else {
@@ -1620,7 +1624,7 @@ class MeasureTerm extends BackboneElement {
   factory MeasureTerm.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureTerm.fromJson(json);
     } else {
@@ -1847,7 +1851,7 @@ class MeasureGroup extends BackboneElement {
   /// Primary constructor for
   /// [MeasureGroup]
 
-  const MeasureGroup({
+  MeasureGroup({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1867,7 +1871,8 @@ class MeasureGroup extends BackboneElement {
     this.population,
     this.stratifier,
     super.disallowExtensions,
-  })  : subjectX = subjectX ?? subjectCodeableConcept ?? subjectReference,
+  })  : subjectX = singleChoice<SubjectXMeasureGroup>('MeasureGroup.subject[x]',
+            [subjectX, subjectCodeableConcept, subjectReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2000,7 +2005,7 @@ class MeasureGroup extends BackboneElement {
   factory MeasureGroup.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureGroup.fromJson(json);
     } else {
@@ -2590,7 +2595,7 @@ class MeasurePopulation extends BackboneElement {
   factory MeasurePopulation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasurePopulation.fromJson(json);
     } else {
@@ -3030,7 +3035,7 @@ class MeasureStratifier extends BackboneElement {
   factory MeasureStratifier.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureStratifier.fromJson(json);
     } else {
@@ -3438,7 +3443,7 @@ class MeasureComponent extends BackboneElement {
   factory MeasureComponent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureComponent.fromJson(json);
     } else {
@@ -3828,7 +3833,7 @@ class MeasureSupplementalData extends BackboneElement {
   factory MeasureSupplementalData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureSupplementalData.fromJson(json);
     } else {

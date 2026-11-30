@@ -11,7 +11,7 @@ class FamilyMemberHistory extends DomainResource {
   /// Primary constructor for
   /// [FamilyMemberHistory]
 
-  const FamilyMemberHistory({
+  FamilyMemberHistory({
     super.id,
     super.meta,
     super.implicitRules,
@@ -50,14 +50,20 @@ class FamilyMemberHistory extends DomainResource {
     this.note,
     this.condition,
     this.procedure,
-  })  : bornX = bornX ?? bornPeriod ?? bornDate ?? bornString,
-        ageX = ageX ?? ageAge ?? ageRange ?? ageString,
-        deceasedX = deceasedX ??
-            deceasedBoolean ??
-            deceasedAge ??
-            deceasedRange ??
-            deceasedDate ??
-            deceasedString,
+  })  : bornX = singleChoice<BornXFamilyMemberHistory>(
+            'FamilyMemberHistory.born[x]',
+            [bornX, bornPeriod, bornDate, bornString]),
+        ageX = singleChoice<AgeXFamilyMemberHistory>(
+            'FamilyMemberHistory.age[x]', [ageX, ageAge, ageRange, ageString]),
+        deceasedX = singleChoice<DeceasedXFamilyMemberHistory>(
+            'FamilyMemberHistory.deceased[x]', [
+          deceasedX,
+          deceasedBoolean,
+          deceasedAge,
+          deceasedRange,
+          deceasedDate,
+          deceasedString
+        ]),
         super(
           resourceType: R5ResourceType.FamilyMemberHistory,
         );
@@ -264,7 +270,7 @@ class FamilyMemberHistory extends DomainResource {
   factory FamilyMemberHistory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistory.fromJson(json);
     } else {
@@ -1085,7 +1091,7 @@ class FamilyMemberHistoryParticipant extends BackboneElement {
   factory FamilyMemberHistoryParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryParticipant.fromJson(json);
     } else {
@@ -1316,7 +1322,7 @@ class FamilyMemberHistoryCondition extends BackboneElement {
   /// Primary constructor for
   /// [FamilyMemberHistoryCondition]
 
-  const FamilyMemberHistoryCondition({
+  FamilyMemberHistoryCondition({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1330,7 +1336,9 @@ class FamilyMemberHistoryCondition extends BackboneElement {
     FhirString? onsetString,
     this.note,
     super.disallowExtensions,
-  })  : onsetX = onsetX ?? onsetAge ?? onsetRange ?? onsetPeriod ?? onsetString,
+  })  : onsetX = singleChoice<OnsetXFamilyMemberHistoryCondition>(
+            'FamilyMemberHistoryCondition.onset[x]',
+            [onsetX, onsetAge, onsetRange, onsetPeriod, onsetString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1421,7 +1429,7 @@ class FamilyMemberHistoryCondition extends BackboneElement {
   factory FamilyMemberHistoryCondition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryCondition.fromJson(json);
     } else {
@@ -1751,7 +1759,7 @@ class FamilyMemberHistoryProcedure extends BackboneElement {
   /// Primary constructor for
   /// [FamilyMemberHistoryProcedure]
 
-  const FamilyMemberHistoryProcedure({
+  FamilyMemberHistoryProcedure({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1766,12 +1774,15 @@ class FamilyMemberHistoryProcedure extends BackboneElement {
     FhirDateTime? performedDateTime,
     this.note,
     super.disallowExtensions,
-  })  : performedX = performedX ??
-            performedAge ??
-            performedRange ??
-            performedPeriod ??
-            performedString ??
-            performedDateTime,
+  })  : performedX = singleChoice<PerformedXFamilyMemberHistoryProcedure>(
+            'FamilyMemberHistoryProcedure.performed[x]', [
+          performedX,
+          performedAge,
+          performedRange,
+          performedPeriod,
+          performedString,
+          performedDateTime
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1864,7 +1875,7 @@ class FamilyMemberHistoryProcedure extends BackboneElement {
   factory FamilyMemberHistoryProcedure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FamilyMemberHistoryProcedure.fromJson(json);
     } else {

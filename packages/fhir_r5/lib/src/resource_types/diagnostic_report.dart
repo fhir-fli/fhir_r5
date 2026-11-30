@@ -17,7 +17,7 @@ class DiagnosticReport extends DomainResource {
   /// Primary constructor for
   /// [DiagnosticReport]
 
-  const DiagnosticReport({
+  DiagnosticReport({
     super.id,
     super.meta,
     super.implicitRules,
@@ -49,7 +49,9 @@ class DiagnosticReport extends DomainResource {
     this.conclusion,
     this.conclusionCode,
     this.presentedForm,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXDiagnosticReport>(
+            'DiagnosticReport.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           resourceType: R5ResourceType.DiagnosticReport,
         );
@@ -271,7 +273,7 @@ class DiagnosticReport extends DomainResource {
   factory DiagnosticReport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReport.fromJson(json);
     } else {
@@ -1062,7 +1064,7 @@ class DiagnosticReportSupportingInfo extends BackboneElement {
   factory DiagnosticReportSupportingInfo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportSupportingInfo.fromJson(json);
     } else {
@@ -1366,7 +1368,7 @@ class DiagnosticReportMedia extends BackboneElement {
   factory DiagnosticReportMedia.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DiagnosticReportMedia.fromJson(json);
     } else {

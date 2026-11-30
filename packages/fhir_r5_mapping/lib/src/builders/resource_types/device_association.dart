@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         DeviceAssociation,
         DeviceAssociationOperation,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -214,7 +216,7 @@ class DeviceAssociationBuilder extends DomainResourceBuilder {
   factory DeviceAssociationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAssociationBuilder.fromJson(json);
     } else {
@@ -1116,7 +1118,7 @@ class DeviceAssociationOperationBuilder extends BackboneElementBuilder {
   factory DeviceAssociationOperationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceAssociationOperationBuilder.fromJson(json);
     } else {

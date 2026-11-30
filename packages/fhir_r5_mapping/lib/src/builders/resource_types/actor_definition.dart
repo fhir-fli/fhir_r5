@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show ActorDefinition, R5ResourceType, yamlMapToJson, yamlToJson;
+    show
+        ActorDefinition,
+        R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -45,9 +51,13 @@ class ActorDefinitionBuilder extends CanonicalResourceBuilder {
     this.reference,
     this.capabilities,
     this.derivedFrom,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXActorDefinitionBuilder>(
+                'ActorDefinitionBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'ActorDefinition',
           resourceType: R5ResourceType.ActorDefinition,
@@ -310,7 +320,7 @@ class ActorDefinitionBuilder extends CanonicalResourceBuilder {
   factory ActorDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ActorDefinitionBuilder.fromJson(json);
     } else {
@@ -1611,9 +1621,12 @@ class ActorDefinitionBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXActorDefinitionBuilder>(
+              'ActorDefinitionBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,

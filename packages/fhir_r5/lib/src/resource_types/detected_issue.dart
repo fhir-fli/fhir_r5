@@ -13,7 +13,7 @@ class DetectedIssue extends DomainResource {
   /// Primary constructor for
   /// [DetectedIssue]
 
-  const DetectedIssue({
+  DetectedIssue({
     super.id,
     super.meta,
     super.implicitRules,
@@ -38,7 +38,9 @@ class DetectedIssue extends DomainResource {
     this.detail,
     this.reference,
     this.mitigation,
-  })  : identifiedX = identifiedX ?? identifiedDateTime ?? identifiedPeriod,
+  })  : identifiedX = singleChoice<IdentifiedXDetectedIssue>(
+            'DetectedIssue.identified[x]',
+            [identifiedX, identifiedDateTime, identifiedPeriod]),
         super(
           resourceType: R5ResourceType.DetectedIssue,
         );
@@ -209,7 +211,7 @@ class DetectedIssue extends DomainResource {
   factory DetectedIssue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssue.fromJson(json);
     } else {
@@ -853,7 +855,7 @@ class DetectedIssueEvidence extends BackboneElement {
   factory DetectedIssueEvidence.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssueEvidence.fromJson(json);
     } else {
@@ -1174,7 +1176,7 @@ class DetectedIssueMitigation extends BackboneElement {
   factory DetectedIssueMitigation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DetectedIssueMitigation.fromJson(json);
     } else {

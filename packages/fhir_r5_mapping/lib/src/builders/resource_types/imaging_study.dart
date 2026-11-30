@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ImagingStudyPerformer,
         ImagingStudySeries,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -304,7 +306,7 @@ class ImagingStudyBuilder extends DomainResourceBuilder {
   factory ImagingStudyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudyBuilder.fromJson(json);
     } else {
@@ -1712,7 +1714,7 @@ class ImagingStudySeriesBuilder extends BackboneElementBuilder {
   factory ImagingStudySeriesBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudySeriesBuilder.fromJson(json);
     } else {
@@ -2603,7 +2605,7 @@ class ImagingStudyPerformerBuilder extends BackboneElementBuilder {
   factory ImagingStudyPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudyPerformerBuilder.fromJson(json);
     } else {
@@ -3063,7 +3065,7 @@ class ImagingStudyInstanceBuilder extends BackboneElementBuilder {
   factory ImagingStudyInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingStudyInstanceBuilder.fromJson(json);
     } else {

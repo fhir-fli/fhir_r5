@@ -15,7 +15,7 @@ class Procedure extends DomainResource {
   /// Primary constructor for
   /// [Procedure]
 
-  const Procedure({
+  Procedure({
     super.id,
     super.meta,
     super.implicitRules,
@@ -60,14 +60,18 @@ class Procedure extends DomainResource {
     this.focalDevice,
     this.used,
     this.supportingInfo,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceString ??
-            occurrenceAge ??
-            occurrenceRange ??
-            occurrenceTiming,
-        reportedX = reportedX ?? reportedBoolean ?? reportedReference,
+  })  : occurrenceX =
+            singleChoice<OccurrenceXProcedure>('Procedure.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceString,
+          occurrenceAge,
+          occurrenceRange,
+          occurrenceTiming
+        ]),
+        reportedX = singleChoice<ReportedXProcedure>('Procedure.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
         super(
           resourceType: R5ResourceType.Procedure,
         );
@@ -332,7 +336,7 @@ class Procedure extends DomainResource {
   factory Procedure.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Procedure.fromJson(json);
     } else {
@@ -1340,7 +1344,7 @@ class ProcedurePerformer extends BackboneElement {
   factory ProcedurePerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedurePerformer.fromJson(json);
     } else {
@@ -1683,7 +1687,7 @@ class ProcedureFocalDevice extends BackboneElement {
   factory ProcedureFocalDevice.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProcedureFocalDevice.fromJson(json);
     } else {

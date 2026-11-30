@@ -11,7 +11,7 @@ class AuditEvent extends DomainResource {
   /// Primary constructor for
   /// [AuditEvent]
 
-  const AuditEvent({
+  AuditEvent({
     super.id,
     super.meta,
     super.implicitRules,
@@ -36,7 +36,8 @@ class AuditEvent extends DomainResource {
     required this.agent,
     required this.source,
     this.entity,
-  })  : occurredX = occurredX ?? occurredPeriod ?? occurredDateTime,
+  })  : occurredX = singleChoice<OccurredXAuditEvent>('AuditEvent.occurred[x]',
+            [occurredX, occurredPeriod, occurredDateTime]),
         super(
           resourceType: R5ResourceType.AuditEvent,
         );
@@ -207,7 +208,7 @@ class AuditEvent extends DomainResource {
   factory AuditEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEvent.fromJson(json);
     } else {
@@ -841,7 +842,7 @@ class AuditEventOutcome extends BackboneElement {
   factory AuditEventOutcome.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventOutcome.fromJson(json);
     } else {
@@ -1067,7 +1068,7 @@ class AuditEventAgent extends BackboneElement {
   /// Primary constructor for
   /// [AuditEventAgent]
 
-  const AuditEventAgent({
+  AuditEventAgent({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1083,7 +1084,9 @@ class AuditEventAgent extends BackboneElement {
     FhirString? networkString,
     this.authorization,
     super.disallowExtensions,
-  })  : networkX = networkX ?? networkReference ?? networkUri ?? networkString,
+  })  : networkX = singleChoice<NetworkXAuditEventAgent>(
+            'AuditEventAgent.network[x]',
+            [networkX, networkReference, networkUri, networkString]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1190,7 +1193,7 @@ class AuditEventAgent extends BackboneElement {
   factory AuditEventAgent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventAgent.fromJson(json);
     } else {
@@ -1651,7 +1654,7 @@ class AuditEventSource extends BackboneElement {
   factory AuditEventSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventSource.fromJson(json);
     } else {
@@ -2003,7 +2006,7 @@ class AuditEventEntity extends BackboneElement {
   factory AuditEventEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventEntity.fromJson(json);
     } else {
@@ -2402,7 +2405,7 @@ class AuditEventDetail extends BackboneElement {
   factory AuditEventDetail.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AuditEventDetail.fromJson(json);
     } else {

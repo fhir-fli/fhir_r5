@@ -10,6 +10,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         TestPlanTestCase,
         TestPlanTestData,
         TestPlanTestRun,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -55,9 +57,12 @@ class TestPlanBuilder extends CanonicalResourceBuilder {
     this.dependency,
     this.exitCriteria,
     this.testCase,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXTestPlanBuilder>(
+            'TestPlanBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'TestPlan',
           resourceType: R5ResourceType.TestPlan,
@@ -341,7 +346,7 @@ class TestPlanBuilder extends CanonicalResourceBuilder {
   factory TestPlanBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanBuilder.fromJson(json);
     } else {
@@ -1606,9 +1611,12 @@ class TestPlanBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXTestPlanBuilder>(
+              'TestPlanBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -1944,7 +1952,7 @@ class TestPlanDependencyBuilder extends BackboneElementBuilder {
   factory TestPlanDependencyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanDependencyBuilder.fromJson(json);
     } else {
@@ -2449,7 +2457,7 @@ class TestPlanTestCaseBuilder extends BackboneElementBuilder {
   factory TestPlanTestCaseBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestCaseBuilder.fromJson(json);
     } else {
@@ -3085,7 +3093,7 @@ class TestPlanDependency1Builder extends BackboneElementBuilder {
   factory TestPlanDependency1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanDependency1Builder.fromJson(json);
     } else {
@@ -3539,7 +3547,7 @@ class TestPlanTestRunBuilder extends BackboneElementBuilder {
   factory TestPlanTestRunBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestRunBuilder.fromJson(json);
     } else {
@@ -3912,7 +3920,9 @@ class TestPlanScriptBuilder extends BackboneElementBuilder {
     FhirStringBuilder? sourceString,
     ReferenceBuilder? sourceReference,
     super.disallowExtensions,
-  })  : sourceX = sourceX ?? sourceString ?? sourceReference,
+  })  : sourceX = singleChoice<SourceXTestPlanScriptBuilder>(
+            'TestPlanScriptBuilder.source[x]',
+            [sourceX, sourceString, sourceReference]),
         super(
           objectPath: 'TestPlan.testCase.testRun.script',
         );
@@ -4000,7 +4010,7 @@ class TestPlanScriptBuilder extends BackboneElementBuilder {
   factory TestPlanScriptBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanScriptBuilder.fromJson(json);
     } else {
@@ -4351,7 +4361,10 @@ class TestPlanScriptBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       language: language ?? this.language,
-      sourceX: sourceX ?? sourceString ?? sourceReference ?? this.sourceX,
+      sourceX: singleChoice<SourceXTestPlanScriptBuilder>(
+              'TestPlanScriptBuilder.source[x]',
+              [sourceX, sourceString, sourceReference]) ??
+          this.sourceX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4428,7 +4441,9 @@ class TestPlanTestDataBuilder extends BackboneElementBuilder {
     FhirStringBuilder? sourceString,
     ReferenceBuilder? sourceReference,
     super.disallowExtensions,
-  })  : sourceX = sourceX ?? sourceString ?? sourceReference,
+  })  : sourceX = singleChoice<SourceXTestPlanTestDataBuilder>(
+            'TestPlanTestDataBuilder.source[x]',
+            [sourceX, sourceString, sourceReference]),
         super(
           objectPath: 'TestPlan.testCase.testData',
         );
@@ -4524,7 +4539,7 @@ class TestPlanTestDataBuilder extends BackboneElementBuilder {
   factory TestPlanTestDataBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanTestDataBuilder.fromJson(json);
     } else {
@@ -4902,7 +4917,10 @@ class TestPlanTestDataBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
       content: content ?? this.content,
-      sourceX: sourceX ?? sourceString ?? sourceReference ?? this.sourceX,
+      sourceX: singleChoice<SourceXTestPlanTestDataBuilder>(
+              'TestPlanTestDataBuilder.source[x]',
+              [sourceX, sourceString, sourceReference]) ??
+          this.sourceX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -5087,7 +5105,7 @@ class TestPlanAssertionBuilder extends BackboneElementBuilder {
   factory TestPlanAssertionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestPlanAssertionBuilder.fromJson(json);
     } else {

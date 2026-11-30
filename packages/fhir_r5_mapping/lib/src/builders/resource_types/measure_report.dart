@@ -9,6 +9,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         MeasureReportStratifier,
         MeasureReportStratum,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -278,7 +280,7 @@ class MeasureReportBuilder extends DomainResourceBuilder {
   factory MeasureReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportBuilder.fromJson(json);
     } else {
@@ -1456,13 +1458,16 @@ class MeasureReportGroupBuilder extends BackboneElementBuilder {
     FhirDurationBuilder? measureScoreDuration,
     this.stratifier,
     super.disallowExtensions,
-  })  : measureScoreX = measureScoreX ??
-            measureScoreQuantity ??
-            measureScoreDateTime ??
-            measureScoreCodeableConcept ??
-            measureScorePeriod ??
-            measureScoreRange ??
-            measureScoreDuration,
+  })  : measureScoreX = singleChoice<MeasureScoreXMeasureReportGroupBuilder>(
+            'MeasureReportGroupBuilder.measureScore[x]', [
+          measureScoreX,
+          measureScoreQuantity,
+          measureScoreDateTime,
+          measureScoreCodeableConcept,
+          measureScorePeriod,
+          measureScoreRange,
+          measureScoreDuration
+        ]),
         super(
           objectPath: 'MeasureReport.group',
         );
@@ -1587,7 +1592,7 @@ class MeasureReportGroupBuilder extends BackboneElementBuilder {
   factory MeasureReportGroupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportGroupBuilder.fromJson(json);
     } else {
@@ -2202,13 +2207,16 @@ class MeasureReportGroupBuilder extends BackboneElementBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       population: population ?? this.population,
-      measureScoreX: measureScoreX ??
-          measureScoreQuantity ??
-          measureScoreDateTime ??
-          measureScoreCodeableConcept ??
-          measureScorePeriod ??
-          measureScoreRange ??
-          measureScoreDuration ??
+      measureScoreX: singleChoice<MeasureScoreXMeasureReportGroupBuilder>(
+              'MeasureReportGroupBuilder.measureScore[x]', [
+            measureScoreX,
+            measureScoreQuantity,
+            measureScoreDateTime,
+            measureScoreCodeableConcept,
+            measureScorePeriod,
+            measureScoreRange,
+            measureScoreDuration
+          ]) ??
           this.measureScoreX,
       stratifier: stratifier ?? this.stratifier,
     )..objectPath = newObjectPath;
@@ -2427,7 +2435,7 @@ class MeasureReportPopulationBuilder extends BackboneElementBuilder {
   factory MeasureReportPopulationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulationBuilder.fromJson(json);
     } else {
@@ -3054,7 +3062,7 @@ class MeasureReportStratifierBuilder extends BackboneElementBuilder {
   factory MeasureReportStratifierBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratifierBuilder.fromJson(json);
     } else {
@@ -3482,19 +3490,25 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
     RangeBuilder? measureScoreRange,
     FhirDurationBuilder? measureScoreDuration,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
-        measureScoreX = measureScoreX ??
-            measureScoreQuantity ??
-            measureScoreDateTime ??
-            measureScoreCodeableConcept ??
-            measureScorePeriod ??
-            measureScoreRange ??
-            measureScoreDuration,
+  })  : valueX = singleChoice<ValueXMeasureReportStratumBuilder>(
+            'MeasureReportStratumBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
+        measureScoreX = singleChoice<MeasureScoreXMeasureReportStratumBuilder>(
+            'MeasureReportStratumBuilder.measureScore[x]', [
+          measureScoreX,
+          measureScoreQuantity,
+          measureScoreDateTime,
+          measureScoreCodeableConcept,
+          measureScorePeriod,
+          measureScoreRange,
+          measureScoreDuration
+        ]),
         super(
           objectPath: 'MeasureReport.group.stratifier.stratum',
         );
@@ -3612,7 +3626,7 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
   factory MeasureReportStratumBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportStratumBuilder.fromJson(json);
     } else {
@@ -4312,22 +4326,28 @@ class MeasureReportStratumBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
-          valueReference ??
+      valueX: singleChoice<ValueXMeasureReportStratumBuilder>(
+              'MeasureReportStratumBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueBoolean,
+            valueQuantity,
+            valueRange,
+            valueReference
+          ]) ??
           this.valueX,
       component: component ?? this.component,
       population: population ?? this.population,
-      measureScoreX: measureScoreX ??
-          measureScoreQuantity ??
-          measureScoreDateTime ??
-          measureScoreCodeableConcept ??
-          measureScorePeriod ??
-          measureScoreRange ??
-          measureScoreDuration ??
+      measureScoreX: singleChoice<MeasureScoreXMeasureReportStratumBuilder>(
+              'MeasureReportStratumBuilder.measureScore[x]', [
+            measureScoreX,
+            measureScoreQuantity,
+            measureScoreDateTime,
+            measureScoreCodeableConcept,
+            measureScorePeriod,
+            measureScoreRange,
+            measureScoreDuration
+          ]) ??
           this.measureScoreX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -4420,12 +4440,15 @@ class MeasureReportComponentBuilder extends BackboneElementBuilder {
     RangeBuilder? valueRange,
     ReferenceBuilder? valueReference,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueBoolean ??
-            valueQuantity ??
-            valueRange ??
-            valueReference,
+  })  : valueX = singleChoice<ValueXMeasureReportComponentBuilder>(
+            'MeasureReportComponentBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueBoolean,
+          valueQuantity,
+          valueRange,
+          valueReference
+        ]),
         super(
           objectPath: 'MeasureReport.group.stratifier.stratum.component',
         );
@@ -4526,7 +4549,7 @@ class MeasureReportComponentBuilder extends BackboneElementBuilder {
   factory MeasureReportComponentBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportComponentBuilder.fromJson(json);
     } else {
@@ -5004,12 +5027,15 @@ class MeasureReportComponentBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       linkId: linkId ?? this.linkId,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueBoolean ??
-          valueQuantity ??
-          valueRange ??
-          valueReference ??
+      valueX: singleChoice<ValueXMeasureReportComponentBuilder>(
+              'MeasureReportComponentBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueBoolean,
+            valueQuantity,
+            valueRange,
+            valueReference
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -5209,7 +5235,7 @@ class MeasureReportPopulation1Builder extends BackboneElementBuilder {
   factory MeasureReportPopulation1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MeasureReportPopulation1Builder.fromJson(json);
     } else {

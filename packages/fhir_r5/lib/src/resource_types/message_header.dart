@@ -177,7 +177,7 @@ class MessageHeader extends DomainResource {
   factory MessageHeader.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeader.fromJson(json);
     } else {
@@ -657,7 +657,7 @@ class MessageHeaderDestination extends BackboneElement {
   /// Primary constructor for
   /// [MessageHeaderDestination]
 
-  const MessageHeaderDestination({
+  MessageHeaderDestination({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -668,7 +668,9 @@ class MessageHeaderDestination extends BackboneElement {
     this.target,
     this.receiver,
     super.disallowExtensions,
-  })  : endpointX = endpointX ?? endpointUrl ?? endpointReference,
+  })  : endpointX = singleChoice<EndpointXMessageHeaderDestination>(
+            'MessageHeaderDestination.endpoint[x]',
+            [endpointX, endpointUrl, endpointReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -750,7 +752,7 @@ class MessageHeaderDestination extends BackboneElement {
   factory MessageHeaderDestination.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderDestination.fromJson(json);
     } else {
@@ -1040,7 +1042,7 @@ class MessageHeaderSource extends BackboneElement {
   /// Primary constructor for
   /// [MessageHeaderSource]
 
-  const MessageHeaderSource({
+  MessageHeaderSource({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1052,7 +1054,9 @@ class MessageHeaderSource extends BackboneElement {
     this.version,
     this.contact,
     super.disallowExtensions,
-  })  : endpointX = endpointX ?? endpointUrl ?? endpointReference,
+  })  : endpointX = singleChoice<EndpointXMessageHeaderSource>(
+            'MessageHeaderSource.endpoint[x]',
+            [endpointX, endpointUrl, endpointReference]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1139,7 +1143,7 @@ class MessageHeaderSource extends BackboneElement {
   factory MessageHeaderSource.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderSource.fromJson(json);
     } else {
@@ -1530,7 +1534,7 @@ class MessageHeaderResponse extends BackboneElement {
   factory MessageHeaderResponse.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MessageHeaderResponse.fromJson(json);
     } else {

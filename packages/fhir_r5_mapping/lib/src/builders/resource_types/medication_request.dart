@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         MedicationRequestInitialFill,
         MedicationRequestSubstitution,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -425,7 +427,7 @@ class MedicationRequestBuilder extends DomainResourceBuilder {
   factory MedicationRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestBuilder.fromJson(json);
     } else {
@@ -2397,7 +2399,7 @@ class MedicationRequestDispenseRequestBuilder extends BackboneElementBuilder {
   factory MedicationRequestDispenseRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestDispenseRequestBuilder.fromJson(json);
     } else {
@@ -3115,7 +3117,7 @@ class MedicationRequestInitialFillBuilder extends BackboneElementBuilder {
   factory MedicationRequestInitialFillBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestInitialFillBuilder.fromJson(json);
     } else {
@@ -3478,7 +3480,9 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? allowedCodeableConcept,
     this.reason,
     super.disallowExtensions,
-  })  : allowedX = allowedX ?? allowedBoolean ?? allowedCodeableConcept,
+  })  : allowedX = singleChoice<AllowedXMedicationRequestSubstitutionBuilder>(
+            'MedicationRequestSubstitutionBuilder.allowed[x]',
+            [allowedX, allowedBoolean, allowedCodeableConcept]),
         super(
           objectPath: 'MedicationRequest.substitution',
         );
@@ -3570,7 +3574,7 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
   factory MedicationRequestSubstitutionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestSubstitutionBuilder.fromJson(json);
     } else {
@@ -3924,8 +3928,10 @@ class MedicationRequestSubstitutionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      allowedX:
-          allowedX ?? allowedBoolean ?? allowedCodeableConcept ?? this.allowedX,
+      allowedX: singleChoice<AllowedXMedicationRequestSubstitutionBuilder>(
+              'MedicationRequestSubstitutionBuilder.allowed[x]',
+              [allowedX, allowedBoolean, allowedCodeableConcept]) ??
+          this.allowedX,
       reason: reason ?? this.reason,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

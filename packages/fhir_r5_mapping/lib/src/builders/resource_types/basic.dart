@@ -1,6 +1,12 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show Basic, R5ResourceType, yamlMapToJson, yamlToJson;
+    show
+        Basic,
+        R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -171,7 +177,7 @@ class BasicBuilder extends DomainResourceBuilder {
   factory BasicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BasicBuilder.fromJson(json);
     } else {

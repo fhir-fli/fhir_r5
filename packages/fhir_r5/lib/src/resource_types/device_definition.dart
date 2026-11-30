@@ -302,7 +302,7 @@ class DeviceDefinition extends DomainResource {
   factory DeviceDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinition.fromJson(json);
     } else {
@@ -1184,7 +1184,7 @@ class DeviceDefinitionUdiDeviceIdentifier extends BackboneElement {
   factory DeviceDefinitionUdiDeviceIdentifier.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionUdiDeviceIdentifier.fromJson(json);
     } else {
@@ -1523,7 +1523,7 @@ class DeviceDefinitionMarketDistribution extends BackboneElement {
   factory DeviceDefinitionMarketDistribution.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionMarketDistribution.fromJson(json);
     } else {
@@ -1841,7 +1841,7 @@ class DeviceDefinitionRegulatoryIdentifier extends BackboneElement {
   factory DeviceDefinitionRegulatoryIdentifier.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionRegulatoryIdentifier.fromJson(json);
     } else {
@@ -2176,7 +2176,7 @@ class DeviceDefinitionDeviceName extends BackboneElement {
   factory DeviceDefinitionDeviceName.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDeviceName.fromJson(json);
     } else {
@@ -2481,7 +2481,7 @@ class DeviceDefinitionClassification extends BackboneElement {
   factory DeviceDefinitionClassification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionClassification.fromJson(json);
     } else {
@@ -2800,7 +2800,7 @@ class DeviceDefinitionConformsTo extends BackboneElement {
   factory DeviceDefinitionConformsTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionConformsTo.fromJson(json);
     } else {
@@ -3145,7 +3145,7 @@ class DeviceDefinitionHasPart extends BackboneElement {
   factory DeviceDefinitionHasPart.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionHasPart.fromJson(json);
     } else {
@@ -3477,7 +3477,7 @@ class DeviceDefinitionPackaging extends BackboneElement {
   factory DeviceDefinitionPackaging.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionPackaging.fromJson(json);
     } else {
@@ -3858,7 +3858,7 @@ class DeviceDefinitionDistributor extends BackboneElement {
   factory DeviceDefinitionDistributor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionDistributor.fromJson(json);
     } else {
@@ -4168,7 +4168,7 @@ class DeviceDefinitionVersion extends BackboneElement {
   factory DeviceDefinitionVersion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionVersion.fromJson(json);
     } else {
@@ -4499,7 +4499,7 @@ class DeviceDefinitionProperty extends BackboneElement {
   factory DeviceDefinitionProperty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionProperty.fromJson(json);
     } else {
@@ -4854,7 +4854,7 @@ class DeviceDefinitionLink extends BackboneElement {
   factory DeviceDefinitionLink.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionLink.fromJson(json);
     } else {
@@ -5160,7 +5160,7 @@ class DeviceDefinitionMaterial extends BackboneElement {
   factory DeviceDefinitionMaterial.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionMaterial.fromJson(json);
     } else {
@@ -5524,7 +5524,7 @@ class DeviceDefinitionGuideline extends BackboneElement {
   factory DeviceDefinitionGuideline.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionGuideline.fromJson(json);
     } else {
@@ -5932,7 +5932,7 @@ class DeviceDefinitionCorrectiveAction extends BackboneElement {
   factory DeviceDefinitionCorrectiveAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionCorrectiveAction.fromJson(json);
     } else {
@@ -6268,7 +6268,7 @@ class DeviceDefinitionChargeItem extends BackboneElement {
   factory DeviceDefinitionChargeItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return DeviceDefinitionChargeItem.fromJson(json);
     } else {

@@ -14,7 +14,7 @@ class Evidence extends MetadataResource {
   /// Primary constructor for
   /// [Evidence]
 
-  const Evidence({
+  Evidence({
     super.id,
     super.meta,
     super.implicitRules,
@@ -58,10 +58,14 @@ class Evidence extends MetadataResource {
     this.studyDesign,
     this.statistic,
     this.certainty,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXEvidence>(
+            'Evidence.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        citeAsX = singleChoice<CiteAsXEvidence>(
+            'Evidence.citeAs[x]', [citeAsX, citeAsReference, citeAsMarkdown]),
         super(
           resourceType: R5ResourceType.Evidence,
         );
@@ -335,7 +339,7 @@ class Evidence extends MetadataResource {
   factory Evidence.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Evidence.fromJson(json);
     } else {
@@ -1282,7 +1286,7 @@ class EvidenceVariableDefinition extends BackboneElement {
   factory EvidenceVariableDefinition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinition.fromJson(json);
     } else {
@@ -1716,7 +1720,7 @@ class EvidenceStatistic extends BackboneElement {
   factory EvidenceStatistic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceStatistic.fromJson(json);
     } else {
@@ -2196,7 +2200,7 @@ class EvidenceSampleSize extends BackboneElement {
   factory EvidenceSampleSize.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceSampleSize.fromJson(json);
     } else {
@@ -2592,7 +2596,7 @@ class EvidenceAttributeEstimate extends BackboneElement {
   factory EvidenceAttributeEstimate.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceAttributeEstimate.fromJson(json);
     } else {
@@ -3009,7 +3013,7 @@ class EvidenceModelCharacteristic extends BackboneElement {
   factory EvidenceModelCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristic.fromJson(json);
     } else {
@@ -3374,7 +3378,7 @@ class EvidenceModelCharacteristicVariable extends BackboneElement {
   factory EvidenceModelCharacteristicVariable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristicVariable.fromJson(json);
     } else {
@@ -3763,7 +3767,7 @@ class EvidenceCertainty extends BackboneElement {
   factory EvidenceCertainty.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceCertainty.fromJson(json);
     } else {

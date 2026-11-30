@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         MolecularSequenceRelative,
         MolecularSequenceStartingSequence,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -220,7 +222,7 @@ class MolecularSequenceBuilder extends DomainResourceBuilder {
   factory MolecularSequenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceBuilder.fromJson(json);
     } else {
@@ -1199,7 +1201,7 @@ class MolecularSequenceRelativeBuilder extends BackboneElementBuilder {
   factory MolecularSequenceRelativeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceRelativeBuilder.fromJson(json);
     } else {
@@ -1696,10 +1698,14 @@ class MolecularSequenceStartingSequenceBuilder extends BackboneElementBuilder {
     this.orientation,
     this.strand,
     super.disallowExtensions,
-  })  : sequenceX = sequenceX ??
-            sequenceCodeableConcept ??
-            sequenceString ??
-            sequenceReference,
+  })  : sequenceX =
+            singleChoice<SequenceXMolecularSequenceStartingSequenceBuilder>(
+                'MolecularSequenceStartingSequenceBuilder.sequence[x]', [
+          sequenceX,
+          sequenceCodeableConcept,
+          sequenceString,
+          sequenceReference
+        ]),
         super(
           objectPath: 'MolecularSequence.relative.startingSequence',
         );
@@ -1820,7 +1826,7 @@ class MolecularSequenceStartingSequenceBuilder extends BackboneElementBuilder {
   factory MolecularSequenceStartingSequenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceStartingSequenceBuilder.fromJson(json);
     } else {
@@ -2408,11 +2414,15 @@ class MolecularSequenceStartingSequenceBuilder extends BackboneElementBuilder {
       modifierExtension: modifierExtension ?? this.modifierExtension,
       genomeAssembly: genomeAssembly ?? this.genomeAssembly,
       chromosome: chromosome ?? this.chromosome,
-      sequenceX: sequenceX ??
-          sequenceCodeableConcept ??
-          sequenceString ??
-          sequenceReference ??
-          this.sequenceX,
+      sequenceX:
+          singleChoice<SequenceXMolecularSequenceStartingSequenceBuilder>(
+                  'MolecularSequenceStartingSequenceBuilder.sequence[x]', [
+                sequenceX,
+                sequenceCodeableConcept,
+                sequenceString,
+                sequenceReference
+              ]) ??
+              this.sequenceX,
       windowStart: windowStart ?? this.windowStart,
       windowEnd: windowEnd ?? this.windowEnd,
       orientation: orientation ?? this.orientation,
@@ -2620,7 +2630,7 @@ class MolecularSequenceEditBuilder extends BackboneElementBuilder {
   factory MolecularSequenceEditBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MolecularSequenceEditBuilder.fromJson(json);
     } else {

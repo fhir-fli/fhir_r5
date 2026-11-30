@@ -317,7 +317,7 @@ class Transport extends DomainResource {
   factory Transport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Transport.fromJson(json);
     } else {
@@ -1305,7 +1305,7 @@ class TransportRestriction extends BackboneElement {
   factory TransportRestriction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportRestriction.fromJson(json);
     } else {
@@ -1683,7 +1683,7 @@ class TransportInput extends BackboneElement {
   factory TransportInput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportInput.fromJson(json);
     } else {
@@ -2423,7 +2423,7 @@ class TransportOutput extends BackboneElement {
   factory TransportOutput.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TransportOutput.fromJson(json);
     } else {

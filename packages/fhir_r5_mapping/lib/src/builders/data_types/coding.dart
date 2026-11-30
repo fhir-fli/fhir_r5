@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:fhir_r5/fhir_r5.dart' show Coding, yamlMapToJson, yamlToJson;
+import 'package:fhir_r5/fhir_r5.dart'
+    show Coding, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -167,7 +168,7 @@ class CodingBuilder extends DataTypeBuilder
   factory CodingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CodingBuilder.fromJson(json);
     } else {
