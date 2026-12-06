@@ -21,6 +21,12 @@ class R5RestModel extends core.ResourceModel<Resource> {
 
   @override
   Map<String, dynamic> toJson(Resource resource) => resource.toJson();
+
+  @override
+  Resource fromJsonText(String json) => Resource.fromJsonString(json);
+
+  @override
+  String toJsonText(Resource resource) => resource.toJsonString();
 }
 
 /// The R5 model, for the core's model-taking members.
