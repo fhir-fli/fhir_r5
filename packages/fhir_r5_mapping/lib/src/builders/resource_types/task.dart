@@ -7,6 +7,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         TaskOutput,
         TaskPerformer,
         TaskRestriction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -413,7 +415,7 @@ class TaskBuilder extends DomainResourceBuilder {
   factory TaskBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskBuilder.fromJson(json);
     } else {
@@ -2298,7 +2300,7 @@ class TaskPerformerBuilder extends BackboneElementBuilder {
   factory TaskPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskPerformerBuilder.fromJson(json);
     } else {
@@ -2754,7 +2756,7 @@ class TaskRestrictionBuilder extends BackboneElementBuilder {
   factory TaskRestrictionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskRestrictionBuilder.fromJson(json);
     } else {
@@ -3226,61 +3228,64 @@ class TaskInputBuilder extends BackboneElementBuilder {
     DosageBuilder? valueDosage,
     FhirMetaBuilder? valueMeta,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueInteger64 ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueAvailability ??
-            valueExtendedContactDetail ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX =
+            singleChoice<ValueXTaskInputBuilder>('TaskInputBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueInteger64,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueAvailability,
+          valueExtendedContactDetail,
+          valueDosage,
+          valueMeta
+        ]),
         super(
           objectPath: 'Task.input',
         );
@@ -3423,7 +3428,7 @@ class TaskInputBuilder extends BackboneElementBuilder {
   factory TaskInputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskInputBuilder.fromJson(json);
     } else {
@@ -5300,62 +5305,65 @@ class TaskInputBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueInteger64 ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueAvailability ??
-          valueExtendedContactDetail ??
-          valueDosage ??
-          valueMeta ??
-          this.valueX,
+      valueX:
+          singleChoice<ValueXTaskInputBuilder>('TaskInputBuilder.value[x]', [
+                valueX,
+                valueBase64Binary,
+                valueBoolean,
+                valueCanonical,
+                valueCode,
+                valueDate,
+                valueDateTime,
+                valueDecimal,
+                valueId,
+                valueInstant,
+                valueInteger,
+                valueInteger64,
+                valueMarkdown,
+                valueOid,
+                valuePositiveInt,
+                valueString,
+                valueTime,
+                valueUnsignedInt,
+                valueUri,
+                valueUrl,
+                valueUuid,
+                valueAddress,
+                valueAge,
+                valueAnnotation,
+                valueAttachment,
+                valueCodeableConcept,
+                valueCodeableReference,
+                valueCoding,
+                valueContactPoint,
+                valueCount,
+                valueDistance,
+                valueDuration,
+                valueHumanName,
+                valueIdentifier,
+                valueMoney,
+                valuePeriod,
+                valueQuantity,
+                valueRange,
+                valueRatio,
+                valueRatioRange,
+                valueReference,
+                valueSampledData,
+                valueSignature,
+                valueTiming,
+                valueContactDetail,
+                valueDataRequirement,
+                valueExpression,
+                valueParameterDefinition,
+                valueRelatedArtifact,
+                valueTriggerDefinition,
+                valueUsageContext,
+                valueAvailability,
+                valueExtendedContactDetail,
+                valueDosage,
+                valueMeta
+              ]) ??
+              this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -5483,61 +5491,64 @@ class TaskOutputBuilder extends BackboneElementBuilder {
     DosageBuilder? valueDosage,
     FhirMetaBuilder? valueMeta,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBase64Binary ??
-            valueBoolean ??
-            valueCanonical ??
-            valueCode ??
-            valueDate ??
-            valueDateTime ??
-            valueDecimal ??
-            valueId ??
-            valueInstant ??
-            valueInteger ??
-            valueInteger64 ??
-            valueMarkdown ??
-            valueOid ??
-            valuePositiveInt ??
-            valueString ??
-            valueTime ??
-            valueUnsignedInt ??
-            valueUri ??
-            valueUrl ??
-            valueUuid ??
-            valueAddress ??
-            valueAge ??
-            valueAnnotation ??
-            valueAttachment ??
-            valueCodeableConcept ??
-            valueCodeableReference ??
-            valueCoding ??
-            valueContactPoint ??
-            valueCount ??
-            valueDistance ??
-            valueDuration ??
-            valueHumanName ??
-            valueIdentifier ??
-            valueMoney ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueRatioRange ??
-            valueReference ??
-            valueSampledData ??
-            valueSignature ??
-            valueTiming ??
-            valueContactDetail ??
-            valueDataRequirement ??
-            valueExpression ??
-            valueParameterDefinition ??
-            valueRelatedArtifact ??
-            valueTriggerDefinition ??
-            valueUsageContext ??
-            valueAvailability ??
-            valueExtendedContactDetail ??
-            valueDosage ??
-            valueMeta,
+  })  : valueX = singleChoice<ValueXTaskOutputBuilder>(
+            'TaskOutputBuilder.value[x]', [
+          valueX,
+          valueBase64Binary,
+          valueBoolean,
+          valueCanonical,
+          valueCode,
+          valueDate,
+          valueDateTime,
+          valueDecimal,
+          valueId,
+          valueInstant,
+          valueInteger,
+          valueInteger64,
+          valueMarkdown,
+          valueOid,
+          valuePositiveInt,
+          valueString,
+          valueTime,
+          valueUnsignedInt,
+          valueUri,
+          valueUrl,
+          valueUuid,
+          valueAddress,
+          valueAge,
+          valueAnnotation,
+          valueAttachment,
+          valueCodeableConcept,
+          valueCodeableReference,
+          valueCoding,
+          valueContactPoint,
+          valueCount,
+          valueDistance,
+          valueDuration,
+          valueHumanName,
+          valueIdentifier,
+          valueMoney,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueRatioRange,
+          valueReference,
+          valueSampledData,
+          valueSignature,
+          valueTiming,
+          valueContactDetail,
+          valueDataRequirement,
+          valueExpression,
+          valueParameterDefinition,
+          valueRelatedArtifact,
+          valueTriggerDefinition,
+          valueUsageContext,
+          valueAvailability,
+          valueExtendedContactDetail,
+          valueDosage,
+          valueMeta
+        ]),
         super(
           objectPath: 'Task.output',
         );
@@ -5680,7 +5691,7 @@ class TaskOutputBuilder extends BackboneElementBuilder {
   factory TaskOutputBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TaskOutputBuilder.fromJson(json);
     } else {
@@ -7556,62 +7567,65 @@ class TaskOutputBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueBase64Binary ??
-          valueBoolean ??
-          valueCanonical ??
-          valueCode ??
-          valueDate ??
-          valueDateTime ??
-          valueDecimal ??
-          valueId ??
-          valueInstant ??
-          valueInteger ??
-          valueInteger64 ??
-          valueMarkdown ??
-          valueOid ??
-          valuePositiveInt ??
-          valueString ??
-          valueTime ??
-          valueUnsignedInt ??
-          valueUri ??
-          valueUrl ??
-          valueUuid ??
-          valueAddress ??
-          valueAge ??
-          valueAnnotation ??
-          valueAttachment ??
-          valueCodeableConcept ??
-          valueCodeableReference ??
-          valueCoding ??
-          valueContactPoint ??
-          valueCount ??
-          valueDistance ??
-          valueDuration ??
-          valueHumanName ??
-          valueIdentifier ??
-          valueMoney ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueRatioRange ??
-          valueReference ??
-          valueSampledData ??
-          valueSignature ??
-          valueTiming ??
-          valueContactDetail ??
-          valueDataRequirement ??
-          valueExpression ??
-          valueParameterDefinition ??
-          valueRelatedArtifact ??
-          valueTriggerDefinition ??
-          valueUsageContext ??
-          valueAvailability ??
-          valueExtendedContactDetail ??
-          valueDosage ??
-          valueMeta ??
-          this.valueX,
+      valueX:
+          singleChoice<ValueXTaskOutputBuilder>('TaskOutputBuilder.value[x]', [
+                valueX,
+                valueBase64Binary,
+                valueBoolean,
+                valueCanonical,
+                valueCode,
+                valueDate,
+                valueDateTime,
+                valueDecimal,
+                valueId,
+                valueInstant,
+                valueInteger,
+                valueInteger64,
+                valueMarkdown,
+                valueOid,
+                valuePositiveInt,
+                valueString,
+                valueTime,
+                valueUnsignedInt,
+                valueUri,
+                valueUrl,
+                valueUuid,
+                valueAddress,
+                valueAge,
+                valueAnnotation,
+                valueAttachment,
+                valueCodeableConcept,
+                valueCodeableReference,
+                valueCoding,
+                valueContactPoint,
+                valueCount,
+                valueDistance,
+                valueDuration,
+                valueHumanName,
+                valueIdentifier,
+                valueMoney,
+                valuePeriod,
+                valueQuantity,
+                valueRange,
+                valueRatio,
+                valueRatioRange,
+                valueReference,
+                valueSampledData,
+                valueSignature,
+                valueTiming,
+                valueContactDetail,
+                valueDataRequirement,
+                valueExpression,
+                valueParameterDefinition,
+                valueRelatedArtifact,
+                valueTriggerDefinition,
+                valueUsageContext,
+                valueAvailability,
+                valueExtendedContactDetail,
+                valueDosage,
+                valueMeta
+              ]) ??
+              this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

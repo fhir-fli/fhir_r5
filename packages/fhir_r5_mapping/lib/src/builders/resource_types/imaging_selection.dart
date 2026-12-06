@@ -7,6 +7,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ImagingSelectionInstance,
         ImagingSelectionPerformer,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -293,7 +295,7 @@ class ImagingSelectionBuilder extends DomainResourceBuilder {
   factory ImagingSelectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionBuilder.fromJson(json);
     } else {
@@ -1579,7 +1581,7 @@ class ImagingSelectionPerformerBuilder extends BackboneElementBuilder {
   factory ImagingSelectionPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionPerformerBuilder.fromJson(json);
     } else {
@@ -2062,7 +2064,7 @@ class ImagingSelectionInstanceBuilder extends BackboneElementBuilder {
   factory ImagingSelectionInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionInstanceBuilder.fromJson(json);
     } else {
@@ -2743,7 +2745,7 @@ class ImagingSelectionImageRegion2DBuilder extends BackboneElementBuilder {
   factory ImagingSelectionImageRegion2DBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionImageRegion2DBuilder.fromJson(json);
     } else {
@@ -3265,7 +3267,7 @@ class ImagingSelectionImageRegion3DBuilder extends BackboneElementBuilder {
   factory ImagingSelectionImageRegion3DBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ImagingSelectionImageRegion3DBuilder.fromJson(json);
     } else {

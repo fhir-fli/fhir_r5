@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         PersonCommunication,
         PersonLink,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -41,7 +43,9 @@ class PersonBuilder extends DomainResourceBuilder {
     this.communication,
     this.managingOrganization,
     this.link,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
+  })  : deceasedX = singleChoice<DeceasedXPersonBuilder>(
+            'PersonBuilder.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
         super(
           objectPath: 'Person',
           resourceType: R5ResourceType.Person,
@@ -258,7 +262,7 @@ class PersonBuilder extends DomainResourceBuilder {
   factory PersonBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonBuilder.fromJson(json);
     } else {
@@ -1149,8 +1153,10 @@ class PersonBuilder extends DomainResourceBuilder {
       telecom: telecom ?? this.telecom,
       gender: gender ?? this.gender,
       birthDate: birthDate ?? this.birthDate,
-      deceasedX:
-          deceasedX ?? deceasedBoolean ?? deceasedDateTime ?? this.deceasedX,
+      deceasedX: singleChoice<DeceasedXPersonBuilder>(
+              'PersonBuilder.deceased[x]',
+              [deceasedX, deceasedBoolean, deceasedDateTime]) ??
+          this.deceasedX,
       address: address ?? this.address,
       maritalStatus: maritalStatus ?? this.maritalStatus,
       photo: photo ?? this.photo,
@@ -1414,7 +1420,7 @@ class PersonCommunicationBuilder extends BackboneElementBuilder {
   factory PersonCommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonCommunicationBuilder.fromJson(json);
     } else {
@@ -1874,7 +1880,7 @@ class PersonLinkBuilder extends BackboneElementBuilder {
   factory PersonLinkBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PersonLinkBuilder.fromJson(json);
     } else {

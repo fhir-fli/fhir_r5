@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         CompositionEvent,
         CompositionSection,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -322,7 +324,7 @@ class CompositionBuilder extends DomainResourceBuilder {
   factory CompositionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionBuilder.fromJson(json);
     } else {
@@ -1699,7 +1701,7 @@ class CompositionAttesterBuilder extends BackboneElementBuilder {
   factory CompositionAttesterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionAttesterBuilder.fromJson(json);
     } else {
@@ -2191,7 +2193,7 @@ class CompositionEventBuilder extends BackboneElementBuilder {
   factory CompositionEventBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionEventBuilder.fromJson(json);
     } else {
@@ -2709,7 +2711,7 @@ class CompositionSectionBuilder extends BackboneElementBuilder {
   factory CompositionSectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionSectionBuilder.fromJson(json);
     } else {

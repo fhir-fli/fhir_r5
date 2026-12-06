@@ -242,7 +242,7 @@ class Consent extends DomainResource {
   factory Consent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Consent.fromJson(json);
     } else {
@@ -942,7 +942,7 @@ class ConsentPolicyBasis extends BackboneElement {
   factory ConsentPolicyBasis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentPolicyBasis.fromJson(json);
     } else {
@@ -1267,7 +1267,7 @@ class ConsentVerification extends BackboneElement {
   factory ConsentVerification.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentVerification.fromJson(json);
     } else {
@@ -1707,7 +1707,7 @@ class ConsentProvision extends BackboneElement {
   factory ConsentProvision.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentProvision.fromJson(json);
     } else {
@@ -2212,7 +2212,7 @@ class ConsentActor extends BackboneElement {
   factory ConsentActor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentActor.fromJson(json);
     } else {
@@ -2519,7 +2519,7 @@ class ConsentData extends BackboneElement {
   factory ConsentData.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConsentData.fromJson(json);
     } else {

@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         Substance,
         SubstanceIngredient,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -210,7 +212,7 @@ class SubstanceBuilder extends DomainResourceBuilder {
   factory SubstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceBuilder.fromJson(json);
     } else {
@@ -1061,8 +1063,9 @@ class SubstanceIngredientBuilder extends BackboneElementBuilder {
     CodeableConceptBuilder? substanceCodeableConcept,
     ReferenceBuilder? substanceReference,
     super.disallowExtensions,
-  })  : substanceX =
-            substanceX ?? substanceCodeableConcept ?? substanceReference,
+  })  : substanceX = singleChoice<SubstanceXSubstanceIngredientBuilder>(
+            'SubstanceIngredientBuilder.substance[x]',
+            [substanceX, substanceCodeableConcept, substanceReference]),
         super(
           objectPath: 'Substance.ingredient',
         );
@@ -1153,7 +1156,7 @@ class SubstanceIngredientBuilder extends BackboneElementBuilder {
   factory SubstanceIngredientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SubstanceIngredientBuilder.fromJson(json);
     } else {
@@ -1505,9 +1508,9 @@ class SubstanceIngredientBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       quantity: quantity ?? this.quantity,
-      substanceX: substanceX ??
-          substanceCodeableConcept ??
-          substanceReference ??
+      substanceX: singleChoice<SubstanceXSubstanceIngredientBuilder>(
+              'SubstanceIngredientBuilder.substance[x]',
+              [substanceX, substanceCodeableConcept, substanceReference]) ??
           this.substanceX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

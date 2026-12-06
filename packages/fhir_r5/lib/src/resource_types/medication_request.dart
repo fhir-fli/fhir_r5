@@ -334,7 +334,7 @@ class MedicationRequest extends DomainResource {
   factory MedicationRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequest.fromJson(json);
     } else {
@@ -1408,7 +1408,7 @@ class MedicationRequestDispenseRequest extends BackboneElement {
   factory MedicationRequestDispenseRequest.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestDispenseRequest.fromJson(json);
     } else {
@@ -1860,7 +1860,7 @@ class MedicationRequestInitialFill extends BackboneElement {
   factory MedicationRequestInitialFill.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestInitialFill.fromJson(json);
     } else {
@@ -2170,7 +2170,7 @@ class MedicationRequestSubstitution extends BackboneElement {
   factory MedicationRequestSubstitution.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return MedicationRequestSubstitution.fromJson(json);
     } else {

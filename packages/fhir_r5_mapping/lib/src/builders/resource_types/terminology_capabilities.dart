@@ -13,6 +13,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         TerminologyCapabilitiesTranslation,
         TerminologyCapabilitiesValidateCode,
         TerminologyCapabilitiesVersion,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -65,9 +67,13 @@ class TerminologyCapabilitiesBuilder extends CanonicalResourceBuilder {
     this.validateCode,
     this.translation,
     this.closure,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX =
+            singleChoice<VersionAlgorithmXTerminologyCapabilitiesBuilder>(
+                'TerminologyCapabilitiesBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'TerminologyCapabilities',
           resourceType: R5ResourceType.TerminologyCapabilities,
@@ -370,7 +376,7 @@ class TerminologyCapabilitiesBuilder extends CanonicalResourceBuilder {
   factory TerminologyCapabilitiesBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesBuilder.fromJson(json);
     } else {
@@ -1742,10 +1748,14 @@ class TerminologyCapabilitiesBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
-          this.versionAlgorithmX,
+      versionAlgorithmX:
+          singleChoice<VersionAlgorithmXTerminologyCapabilitiesBuilder>(
+                  'TerminologyCapabilitiesBuilder.versionAlgorithm[x]', [
+                versionAlgorithmX,
+                versionAlgorithmString,
+                versionAlgorithmCoding
+              ]) ??
+              this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
       status: status ?? this.status,
@@ -2112,7 +2122,7 @@ class TerminologyCapabilitiesSoftwareBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesSoftwareBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesSoftwareBuilder.fromJson(json);
     } else {
@@ -2585,7 +2595,7 @@ class TerminologyCapabilitiesImplementationBuilder
   factory TerminologyCapabilitiesImplementationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesImplementationBuilder.fromJson(json);
     } else {
@@ -3077,7 +3087,7 @@ class TerminologyCapabilitiesCodeSystemBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesCodeSystemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesCodeSystemBuilder.fromJson(json);
     } else {
@@ -3670,7 +3680,7 @@ class TerminologyCapabilitiesVersionBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesVersionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesVersionBuilder.fromJson(json);
     } else {
@@ -4382,7 +4392,7 @@ class TerminologyCapabilitiesFilterBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesFilterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesFilterBuilder.fromJson(json);
     } else {
@@ -4905,7 +4915,7 @@ class TerminologyCapabilitiesExpansionBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesExpansionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesExpansionBuilder.fromJson(json);
     } else {
@@ -5506,7 +5516,7 @@ class TerminologyCapabilitiesParameterBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesParameterBuilder.fromJson(json);
     } else {
@@ -5972,7 +5982,7 @@ class TerminologyCapabilitiesValidateCodeBuilder
   factory TerminologyCapabilitiesValidateCodeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesValidateCodeBuilder.fromJson(json);
     } else {
@@ -6392,7 +6402,7 @@ class TerminologyCapabilitiesTranslationBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesTranslationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesTranslationBuilder.fromJson(json);
     } else {
@@ -6809,7 +6819,7 @@ class TerminologyCapabilitiesClosureBuilder extends BackboneElementBuilder {
   factory TerminologyCapabilitiesClosureBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TerminologyCapabilitiesClosureBuilder.fromJson(json);
     } else {

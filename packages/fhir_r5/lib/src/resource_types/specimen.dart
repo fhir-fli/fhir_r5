@@ -221,7 +221,7 @@ class Specimen extends DomainResource {
   factory Specimen.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Specimen.fromJson(json);
     } else {
@@ -883,7 +883,7 @@ class SpecimenFeature extends BackboneElement {
   factory SpecimenFeature.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenFeature.fromJson(json);
     } else {
@@ -1106,7 +1106,7 @@ class SpecimenCollection extends BackboneElement {
   /// Primary constructor for
   /// [SpecimenCollection]
 
-  const SpecimenCollection({
+  SpecimenCollection({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1124,10 +1124,15 @@ class SpecimenCollection extends BackboneElement {
     CodeableConcept? fastingStatusCodeableConcept,
     FhirDuration? fastingStatusDuration,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
-        fastingStatusX = fastingStatusX ??
-            fastingStatusCodeableConcept ??
-            fastingStatusDuration,
+  })  : collectedX = singleChoice<CollectedXSpecimenCollection>(
+            'SpecimenCollection.collected[x]',
+            [collectedX, collectedDateTime, collectedPeriod]),
+        fastingStatusX = singleChoice<FastingStatusXSpecimenCollection>(
+            'SpecimenCollection.fastingStatus[x]', [
+          fastingStatusX,
+          fastingStatusCodeableConcept,
+          fastingStatusDuration
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1237,7 +1242,7 @@ class SpecimenCollection extends BackboneElement {
   factory SpecimenCollection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenCollection.fromJson(json);
     } else {
@@ -1651,7 +1656,7 @@ class SpecimenProcessing extends BackboneElement {
   /// Primary constructor for
   /// [SpecimenProcessing]
 
-  const SpecimenProcessing({
+  SpecimenProcessing({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1662,7 +1667,8 @@ class SpecimenProcessing extends BackboneElement {
     FhirDateTime? timeDateTime,
     Period? timePeriod,
     super.disallowExtensions,
-  })  : timeX = timeX ?? timeDateTime ?? timePeriod,
+  })  : timeX = singleChoice<TimeXSpecimenProcessing>(
+            'SpecimenProcessing.time[x]', [timeX, timeDateTime, timePeriod]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1746,7 +1752,7 @@ class SpecimenProcessing extends BackboneElement {
   factory SpecimenProcessing.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenProcessing.fromJson(json);
     } else {
@@ -2118,7 +2124,7 @@ class SpecimenContainer extends BackboneElement {
   factory SpecimenContainer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return SpecimenContainer.fromJson(json);
     } else {

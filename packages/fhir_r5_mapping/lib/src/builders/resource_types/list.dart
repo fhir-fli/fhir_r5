@@ -1,6 +1,13 @@
 import 'dart:convert';
 import 'package:fhir_r5/fhir_r5.dart'
-    show FhirList, ListEntry, R5ResourceType, yamlMapToJson, yamlToJson;
+    show
+        FhirList,
+        ListEntry,
+        R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
+        yamlMapToJson,
+        yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -238,7 +245,7 @@ class FhirListBuilder extends DomainResourceBuilder {
   factory FhirListBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirListBuilder.fromJson(json);
     } else {
@@ -1332,7 +1339,7 @@ class ListEntryBuilder extends BackboneElementBuilder {
   factory ListEntryBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ListEntryBuilder.fromJson(json);
     } else {

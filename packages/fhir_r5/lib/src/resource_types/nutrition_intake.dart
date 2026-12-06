@@ -19,7 +19,7 @@ class NutritionIntake extends DomainResource {
   /// Primary constructor for
   /// [NutritionIntake]
 
-  const NutritionIntake({
+  NutritionIntake({
     super.id,
     super.meta,
     super.implicitRules,
@@ -52,8 +52,12 @@ class NutritionIntake extends DomainResource {
     this.derivedFrom,
     this.reason,
     this.note,
-  })  : occurrenceX = occurrenceX ?? occurrenceDateTime ?? occurrencePeriod,
-        reportedX = reportedX ?? reportedBoolean ?? reportedReference,
+  })  : occurrenceX = singleChoice<OccurrenceXNutritionIntake>(
+            'NutritionIntake.occurrence[x]',
+            [occurrenceX, occurrenceDateTime, occurrencePeriod]),
+        reportedX = singleChoice<ReportedXNutritionIntake>(
+            'NutritionIntake.reported[x]',
+            [reportedX, reportedBoolean, reportedReference]),
         super(
           resourceType: R5ResourceType.NutritionIntake,
         );
@@ -266,7 +270,7 @@ class NutritionIntake extends DomainResource {
   factory NutritionIntake.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntake.fromJson(json);
     } else {
@@ -1071,7 +1075,7 @@ class NutritionIntakeConsumedItem extends BackboneElement {
   factory NutritionIntakeConsumedItem.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeConsumedItem.fromJson(json);
     } else {
@@ -1475,7 +1479,7 @@ class NutritionIntakeIngredientLabel extends BackboneElement {
   factory NutritionIntakeIngredientLabel.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakeIngredientLabel.fromJson(json);
     } else {
@@ -1776,7 +1780,7 @@ class NutritionIntakePerformer extends BackboneElement {
   factory NutritionIntakePerformer.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionIntakePerformer.fromJson(json);
     } else {

@@ -11,7 +11,7 @@ class EvidenceVariable extends MetadataResource {
   /// Primary constructor for
   /// [EvidenceVariable]
 
-  const EvidenceVariable({
+  EvidenceVariable({
     super.id,
     super.meta,
     super.implicitRules,
@@ -52,9 +52,12 @@ class EvidenceVariable extends MetadataResource {
     this.characteristic,
     this.handling,
     this.category,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXEvidenceVariable>(
+            'EvidenceVariable.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.EvidenceVariable,
         );
@@ -318,7 +321,7 @@ class EvidenceVariable extends MetadataResource {
   factory EvidenceVariable.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariable.fromJson(json);
     } else {
@@ -1124,7 +1127,7 @@ class EvidenceVariableCharacteristic extends BackboneElement {
   /// Primary constructor for
   /// [EvidenceVariableCharacteristic]
 
-  const EvidenceVariableCharacteristic({
+  EvidenceVariableCharacteristic({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1147,8 +1150,12 @@ class EvidenceVariableCharacteristic extends BackboneElement {
     Range? durationRange,
     this.timeFromEvent,
     super.disallowExtensions,
-  })  : instancesX = instancesX ?? instancesQuantity ?? instancesRange,
-        durationX = durationX ?? durationQuantity ?? durationRange,
+  })  : instancesX = singleChoice<InstancesXEvidenceVariableCharacteristic>(
+            'EvidenceVariableCharacteristic.instances[x]',
+            [instancesX, instancesQuantity, instancesRange]),
+        durationX = singleChoice<DurationXEvidenceVariableCharacteristic>(
+            'EvidenceVariableCharacteristic.duration[x]',
+            [durationX, durationQuantity, durationRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1290,7 +1297,7 @@ class EvidenceVariableCharacteristic extends BackboneElement {
   factory EvidenceVariableCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCharacteristic.fromJson(json);
     } else {
@@ -1898,7 +1905,7 @@ class EvidenceVariableDefinitionByTypeAndValue extends BackboneElement {
   factory EvidenceVariableDefinitionByTypeAndValue.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionByTypeAndValue.fromJson(json);
     } else {
@@ -2312,7 +2319,7 @@ class EvidenceVariableDefinitionByCombination extends BackboneElement {
   factory EvidenceVariableDefinitionByCombination.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionByCombination.fromJson(json);
     } else {
@@ -2557,7 +2564,7 @@ class EvidenceVariableTimeFromEvent extends BackboneElement {
   /// Primary constructor for
   /// [EvidenceVariableTimeFromEvent]
 
-  const EvidenceVariableTimeFromEvent({
+  EvidenceVariableTimeFromEvent({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -2571,11 +2578,14 @@ class EvidenceVariableTimeFromEvent extends BackboneElement {
     this.quantity,
     this.range,
     super.disallowExtensions,
-  })  : eventX = eventX ??
-            eventCodeableConcept ??
-            eventReference ??
-            eventDateTime ??
-            eventId,
+  })  : eventX = singleChoice<EventXEvidenceVariableTimeFromEvent>(
+            'EvidenceVariableTimeFromEvent.event[x]', [
+          eventX,
+          eventCodeableConcept,
+          eventReference,
+          eventDateTime,
+          eventId
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -2666,7 +2676,7 @@ class EvidenceVariableTimeFromEvent extends BackboneElement {
   factory EvidenceVariableTimeFromEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableTimeFromEvent.fromJson(json);
     } else {
@@ -2990,7 +3000,7 @@ class EvidenceVariableCategory extends BackboneElement {
   /// Primary constructor for
   /// [EvidenceVariableCategory]
 
-  const EvidenceVariableCategory({
+  EvidenceVariableCategory({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -3000,7 +3010,9 @@ class EvidenceVariableCategory extends BackboneElement {
     Quantity? valueQuantity,
     Range? valueRange,
     super.disallowExtensions,
-  })  : valueX = valueX ?? valueCodeableConcept ?? valueQuantity ?? valueRange,
+  })  : valueX = singleChoice<ValueXEvidenceVariableCategory>(
+            'EvidenceVariableCategory.value[x]',
+            [valueX, valueCodeableConcept, valueQuantity, valueRange]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -3073,7 +3085,7 @@ class EvidenceVariableCategory extends BackboneElement {
   factory EvidenceVariableCategory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableCategory.fromJson(json);
     } else {

@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         BiologicallyDerivedProductCollection,
         BiologicallyDerivedProductProperty,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -249,7 +251,7 @@ class BiologicallyDerivedProductBuilder extends DomainResourceBuilder {
   factory BiologicallyDerivedProductBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductBuilder.fromJson(json);
     } else {
@@ -1231,7 +1233,10 @@ class BiologicallyDerivedProductCollectionBuilder
     FhirDateTimeBuilder? collectedDateTime,
     PeriodBuilder? collectedPeriod,
     super.disallowExtensions,
-  })  : collectedX = collectedX ?? collectedDateTime ?? collectedPeriod,
+  })  : collectedX =
+            singleChoice<CollectedXBiologicallyDerivedProductCollectionBuilder>(
+                'BiologicallyDerivedProductCollectionBuilder.collected[x]',
+                [collectedX, collectedDateTime, collectedPeriod]),
         super(
           objectPath: 'BiologicallyDerivedProduct.collection',
         );
@@ -1327,7 +1332,7 @@ class BiologicallyDerivedProductCollectionBuilder
   factory BiologicallyDerivedProductCollectionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductCollectionBuilder.fromJson(json);
     } else {
@@ -1709,7 +1714,10 @@ class BiologicallyDerivedProductCollectionBuilder
       collector: collector ?? this.collector,
       source: source ?? this.source,
       collectedX:
-          collectedX ?? collectedDateTime ?? collectedPeriod ?? this.collectedX,
+          singleChoice<CollectedXBiologicallyDerivedProductCollectionBuilder>(
+                  'BiologicallyDerivedProductCollectionBuilder.collected[x]',
+                  [collectedX, collectedDateTime, collectedPeriod]) ??
+              this.collectedX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -1799,16 +1807,19 @@ class BiologicallyDerivedProductPropertyBuilder extends BackboneElementBuilder {
     FhirStringBuilder? valueString,
     AttachmentBuilder? valueAttachment,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueBoolean ??
-            valueInteger ??
-            valueCodeableConcept ??
-            valuePeriod ??
-            valueQuantity ??
-            valueRange ??
-            valueRatio ??
-            valueString ??
-            valueAttachment,
+  })  : valueX = singleChoice<ValueXBiologicallyDerivedProductPropertyBuilder>(
+            'BiologicallyDerivedProductPropertyBuilder.value[x]', [
+          valueX,
+          valueBoolean,
+          valueInteger,
+          valueCodeableConcept,
+          valuePeriod,
+          valueQuantity,
+          valueRange,
+          valueRatio,
+          valueString,
+          valueAttachment
+        ]),
         super(
           objectPath: 'BiologicallyDerivedProduct.property',
         );
@@ -1908,7 +1919,7 @@ class BiologicallyDerivedProductPropertyBuilder extends BackboneElementBuilder {
   factory BiologicallyDerivedProductPropertyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return BiologicallyDerivedProductPropertyBuilder.fromJson(json);
     } else {
@@ -2465,16 +2476,19 @@ class BiologicallyDerivedProductPropertyBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueBoolean ??
-          valueInteger ??
-          valueCodeableConcept ??
-          valuePeriod ??
-          valueQuantity ??
-          valueRange ??
-          valueRatio ??
-          valueString ??
-          valueAttachment ??
+      valueX: singleChoice<ValueXBiologicallyDerivedProductPropertyBuilder>(
+              'BiologicallyDerivedProductPropertyBuilder.value[x]', [
+            valueX,
+            valueBoolean,
+            valueInteger,
+            valueCodeableConcept,
+            valuePeriod,
+            valueQuantity,
+            valueRange,
+            valueRatio,
+            valueString,
+            valueAttachment
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations

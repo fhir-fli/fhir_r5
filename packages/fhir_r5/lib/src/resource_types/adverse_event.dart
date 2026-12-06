@@ -23,7 +23,7 @@ class AdverseEvent extends DomainResource {
   /// Primary constructor for
   /// [AdverseEvent]
 
-  const AdverseEvent({
+  AdverseEvent({
     super.id,
     super.meta,
     super.implicitRules,
@@ -59,10 +59,13 @@ class AdverseEvent extends DomainResource {
     this.mitigatingAction,
     this.supportingInfo,
     this.note,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXAdverseEvent>(
+            'AdverseEvent.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           resourceType: R5ResourceType.AdverseEvent,
         );
@@ -298,7 +301,7 @@ class AdverseEvent extends DomainResource {
   factory AdverseEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEvent.fromJson(json);
     } else {
@@ -1137,7 +1140,7 @@ class AdverseEventParticipant extends BackboneElement {
   factory AdverseEventParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventParticipant.fromJson(json);
     } else {
@@ -1443,7 +1446,7 @@ class AdverseEventSuspectEntity extends BackboneElement {
   factory AdverseEventSuspectEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSuspectEntity.fromJson(json);
     } else {
@@ -1771,7 +1774,7 @@ class AdverseEventCausality extends BackboneElement {
   factory AdverseEventCausality.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventCausality.fromJson(json);
     } else {
@@ -2092,7 +2095,7 @@ class AdverseEventContributingFactor extends BackboneElement {
   factory AdverseEventContributingFactor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventContributingFactor.fromJson(json);
     } else {
@@ -2390,7 +2393,7 @@ class AdverseEventPreventiveAction extends BackboneElement {
   factory AdverseEventPreventiveAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventPreventiveAction.fromJson(json);
     } else {
@@ -2688,7 +2691,7 @@ class AdverseEventMitigatingAction extends BackboneElement {
   factory AdverseEventMitigatingAction.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventMitigatingAction.fromJson(json);
     } else {
@@ -2986,7 +2989,7 @@ class AdverseEventSupportingInfo extends BackboneElement {
   factory AdverseEventSupportingInfo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AdverseEventSupportingInfo.fromJson(json);
     } else {

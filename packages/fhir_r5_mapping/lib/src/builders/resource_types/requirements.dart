@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         R5ResourceType,
         Requirements,
         RequirementsStatement,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -49,9 +51,12 @@ class RequirementsBuilder extends CanonicalResourceBuilder {
     this.reference,
     this.actor,
     this.statement,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXRequirementsBuilder>(
+            'RequirementsBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           objectPath: 'Requirements',
           resourceType: R5ResourceType.Requirements,
@@ -311,7 +316,7 @@ class RequirementsBuilder extends CanonicalResourceBuilder {
   factory RequirementsBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequirementsBuilder.fromJson(json);
     } else {
@@ -1596,9 +1601,12 @@ class RequirementsBuilder extends CanonicalResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXRequirementsBuilder>(
+              'RequirementsBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
@@ -1982,7 +1990,7 @@ class RequirementsStatementBuilder extends BackboneElementBuilder {
   factory RequirementsStatementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return RequirementsStatementBuilder.fromJson(json);
     } else {

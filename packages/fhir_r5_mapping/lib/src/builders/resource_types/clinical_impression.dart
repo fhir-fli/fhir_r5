@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ClinicalImpression,
         ClinicalImpressionFinding,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -52,7 +54,9 @@ class ClinicalImpressionBuilder extends DomainResourceBuilder {
     this.prognosisReference,
     this.supportingInfo,
     this.note,
-  })  : effectiveX = effectiveX ?? effectiveDateTime ?? effectivePeriod,
+  })  : effectiveX = singleChoice<EffectiveXClinicalImpressionBuilder>(
+            'ClinicalImpressionBuilder.effective[x]',
+            [effectiveX, effectiveDateTime, effectivePeriod]),
         super(
           objectPath: 'ClinicalImpression',
           resourceType: R5ResourceType.ClinicalImpression,
@@ -310,7 +314,7 @@ class ClinicalImpressionBuilder extends DomainResourceBuilder {
   factory ClinicalImpressionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalImpressionBuilder.fromJson(json);
     } else {
@@ -1421,8 +1425,10 @@ class ClinicalImpressionBuilder extends DomainResourceBuilder {
       description: description ?? this.description,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      effectiveX:
-          effectiveX ?? effectiveDateTime ?? effectivePeriod ?? this.effectiveX,
+      effectiveX: singleChoice<EffectiveXClinicalImpressionBuilder>(
+              'ClinicalImpressionBuilder.effective[x]',
+              [effectiveX, effectiveDateTime, effectivePeriod]) ??
+          this.effectiveX,
       date: date ?? this.date,
       performer: performer ?? this.performer,
       previous: previous ?? this.previous,
@@ -1728,7 +1734,7 @@ class ClinicalImpressionFindingBuilder extends BackboneElementBuilder {
   factory ClinicalImpressionFindingBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ClinicalImpressionFindingBuilder.fromJson(json);
     } else {

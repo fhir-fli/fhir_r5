@@ -250,7 +250,7 @@ class Composition extends DomainResource {
   factory Composition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Composition.fromJson(json);
     } else {
@@ -978,7 +978,7 @@ class CompositionAttester extends BackboneElement {
   factory CompositionAttester.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionAttester.fromJson(json);
     } else {
@@ -1301,7 +1301,7 @@ class CompositionEvent extends BackboneElement {
   factory CompositionEvent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionEvent.fromJson(json);
     } else {
@@ -1659,7 +1659,7 @@ class CompositionSection extends BackboneElement {
   factory CompositionSection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return CompositionSection.fromJson(json);
     } else {

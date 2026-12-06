@@ -10,6 +10,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         EvidenceStatistic,
         EvidenceVariableDefinition,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -69,10 +71,15 @@ class EvidenceBuilder extends MetadataResourceBuilder {
     this.studyDesign,
     this.statistic,
     this.certainty,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
-        citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXEvidenceBuilder>(
+            'EvidenceBuilder.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
+        citeAsX = singleChoice<CiteAsXEvidenceBuilder>(
+            'EvidenceBuilder.citeAs[x]',
+            [citeAsX, citeAsReference, citeAsMarkdown]),
         super(
           objectPath: 'Evidence',
           resourceType: R5ResourceType.Evidence,
@@ -427,7 +434,7 @@ class EvidenceBuilder extends MetadataResourceBuilder {
   factory EvidenceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceBuilder.fromJson(json);
     } else {
@@ -1993,13 +2000,18 @@ class EvidenceBuilder extends MetadataResourceBuilder {
       url: url ?? this.url,
       identifier: identifier ?? this.identifier,
       version: version ?? this.version,
-      versionAlgorithmX: versionAlgorithmX ??
-          versionAlgorithmString ??
-          versionAlgorithmCoding ??
+      versionAlgorithmX: singleChoice<VersionAlgorithmXEvidenceBuilder>(
+              'EvidenceBuilder.versionAlgorithm[x]', [
+            versionAlgorithmX,
+            versionAlgorithmString,
+            versionAlgorithmCoding
+          ]) ??
           this.versionAlgorithmX,
       name: name ?? this.name,
       title: title ?? this.title,
-      citeAsX: citeAsX ?? citeAsReference ?? citeAsMarkdown ?? this.citeAsX,
+      citeAsX: singleChoice<CiteAsXEvidenceBuilder>('EvidenceBuilder.citeAs[x]',
+              [citeAsX, citeAsReference, citeAsMarkdown]) ??
+          this.citeAsX,
       status: status ?? this.status,
       experimental: experimental ?? this.experimental,
       date: date ?? this.date,
@@ -2421,7 +2433,7 @@ class EvidenceVariableDefinitionBuilder extends BackboneElementBuilder {
   factory EvidenceVariableDefinitionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceVariableDefinitionBuilder.fromJson(json);
     } else {
@@ -3086,7 +3098,7 @@ class EvidenceStatisticBuilder extends BackboneElementBuilder {
   factory EvidenceStatisticBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceStatisticBuilder.fromJson(json);
     } else {
@@ -3892,7 +3904,7 @@ class EvidenceSampleSizeBuilder extends BackboneElementBuilder {
   factory EvidenceSampleSizeBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceSampleSizeBuilder.fromJson(json);
     } else {
@@ -4550,7 +4562,7 @@ class EvidenceAttributeEstimateBuilder extends BackboneElementBuilder {
   factory EvidenceAttributeEstimateBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceAttributeEstimateBuilder.fromJson(json);
     } else {
@@ -5231,7 +5243,7 @@ class EvidenceModelCharacteristicBuilder extends BackboneElementBuilder {
   factory EvidenceModelCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristicBuilder.fromJson(json);
     } else {
@@ -5794,7 +5806,7 @@ class EvidenceModelCharacteristicVariableBuilder
   factory EvidenceModelCharacteristicVariableBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceModelCharacteristicVariableBuilder.fromJson(json);
     } else {
@@ -6413,7 +6425,7 @@ class EvidenceCertaintyBuilder extends BackboneElementBuilder {
   factory EvidenceCertaintyBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceCertaintyBuilder.fromJson(json);
     } else {

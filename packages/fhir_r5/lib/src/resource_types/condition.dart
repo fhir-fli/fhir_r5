@@ -11,7 +11,7 @@ class Condition extends DomainResource {
   /// Primary constructor for
   /// [Condition]
 
-  const Condition({
+  Condition({
     super.id,
     super.meta,
     super.implicitRules,
@@ -46,18 +46,23 @@ class Condition extends DomainResource {
     this.stage,
     this.evidence,
     this.note,
-  })  : onsetX = onsetX ??
-            onsetDateTime ??
-            onsetAge ??
-            onsetPeriod ??
-            onsetRange ??
-            onsetString,
-        abatementX = abatementX ??
-            abatementDateTime ??
-            abatementAge ??
-            abatementPeriod ??
-            abatementRange ??
-            abatementString,
+  })  : onsetX = singleChoice<OnsetXCondition>('Condition.onset[x]', [
+          onsetX,
+          onsetDateTime,
+          onsetAge,
+          onsetPeriod,
+          onsetRange,
+          onsetString
+        ]),
+        abatementX =
+            singleChoice<AbatementXCondition>('Condition.abatement[x]', [
+          abatementX,
+          abatementDateTime,
+          abatementAge,
+          abatementPeriod,
+          abatementRange,
+          abatementString
+        ]),
         super(
           resourceType: R5ResourceType.Condition,
         );
@@ -250,7 +255,7 @@ class Condition extends DomainResource {
   factory Condition.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Condition.fromJson(json);
     } else {
@@ -999,7 +1004,7 @@ class ConditionParticipant extends BackboneElement {
   factory ConditionParticipant.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionParticipant.fromJson(json);
     } else {
@@ -1313,7 +1318,7 @@ class ConditionStage extends BackboneElement {
   factory ConditionStage.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ConditionStage.fromJson(json);
     } else {

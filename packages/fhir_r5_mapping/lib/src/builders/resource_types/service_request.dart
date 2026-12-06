@@ -6,6 +6,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ServiceRequestOrderDetail,
         ServiceRequestParameter,
         ServiceRequestPatientInstruction,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -68,13 +70,19 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
     this.note,
     this.patientInstruction,
     this.relevantHistory,
-  })  : quantityX =
-            quantityX ?? quantityQuantity ?? quantityRatio ?? quantityRange,
-        occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
-        asNeededX = asNeededX ?? asNeededBoolean ?? asNeededCodeableConcept,
+  })  : quantityX = singleChoice<QuantityXServiceRequestBuilder>(
+            'ServiceRequestBuilder.quantity[x]',
+            [quantityX, quantityQuantity, quantityRatio, quantityRange]),
+        occurrenceX = singleChoice<OccurrenceXServiceRequestBuilder>(
+            'ServiceRequestBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
+        asNeededX = singleChoice<AsNeededXServiceRequestBuilder>(
+            'ServiceRequestBuilder.asNeeded[x]',
+            [asNeededX, asNeededBoolean, asNeededCodeableConcept]),
         super(
           objectPath: 'ServiceRequest',
           resourceType: R5ResourceType.ServiceRequest,
@@ -459,7 +467,7 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
   factory ServiceRequestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestBuilder.fromJson(json);
     } else {
@@ -2299,22 +2307,24 @@ class ServiceRequestBuilder extends DomainResourceBuilder {
       doNotPerform: doNotPerform ?? this.doNotPerform,
       code: code ?? this.code,
       orderDetail: orderDetail ?? this.orderDetail,
-      quantityX: quantityX ??
-          quantityQuantity ??
-          quantityRatio ??
-          quantityRange ??
+      quantityX: singleChoice<QuantityXServiceRequestBuilder>(
+              'ServiceRequestBuilder.quantity[x]',
+              [quantityX, quantityQuantity, quantityRatio, quantityRange]) ??
           this.quantityX,
       subject: subject ?? this.subject,
       focus: focus ?? this.focus,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXServiceRequestBuilder>(
+              'ServiceRequestBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
-      asNeededX: asNeededX ??
-          asNeededBoolean ??
-          asNeededCodeableConcept ??
+      asNeededX: singleChoice<AsNeededXServiceRequestBuilder>(
+              'ServiceRequestBuilder.asNeeded[x]',
+              [asNeededX, asNeededBoolean, asNeededCodeableConcept]) ??
           this.asNeededX,
       authoredOn: authoredOn ?? this.authoredOn,
       requester: requester ?? this.requester,
@@ -2715,7 +2725,7 @@ class ServiceRequestOrderDetailBuilder extends BackboneElementBuilder {
   factory ServiceRequestOrderDetailBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestOrderDetailBuilder.fromJson(json);
     } else {
@@ -3088,14 +3098,17 @@ class ServiceRequestParameterBuilder extends BackboneElementBuilder {
     FhirStringBuilder? valueString,
     PeriodBuilder? valuePeriod,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueQuantity ??
-            valueRatio ??
-            valueRange ??
-            valueBoolean ??
-            valueCodeableConcept ??
-            valueString ??
-            valuePeriod,
+  })  : valueX = singleChoice<ValueXServiceRequestParameterBuilder>(
+            'ServiceRequestParameterBuilder.value[x]', [
+          valueX,
+          valueQuantity,
+          valueRatio,
+          valueRange,
+          valueBoolean,
+          valueCodeableConcept,
+          valueString,
+          valuePeriod
+        ]),
         super(
           objectPath: 'ServiceRequest.orderDetail.parameter',
         );
@@ -3192,7 +3205,7 @@ class ServiceRequestParameterBuilder extends BackboneElementBuilder {
   factory ServiceRequestParameterBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestParameterBuilder.fromJson(json);
     } else {
@@ -3690,14 +3703,17 @@ class ServiceRequestParameterBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       code: code ?? this.code,
-      valueX: valueX ??
-          valueQuantity ??
-          valueRatio ??
-          valueRange ??
-          valueBoolean ??
-          valueCodeableConcept ??
-          valueString ??
-          valuePeriod ??
+      valueX: singleChoice<ValueXServiceRequestParameterBuilder>(
+              'ServiceRequestParameterBuilder.value[x]', [
+            valueX,
+            valueQuantity,
+            valueRatio,
+            valueRange,
+            valueBoolean,
+            valueCodeableConcept,
+            valueString,
+            valuePeriod
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -3774,7 +3790,9 @@ class ServiceRequestPatientInstructionBuilder extends BackboneElementBuilder {
     ReferenceBuilder? instructionReference,
     super.disallowExtensions,
   })  : instructionX =
-            instructionX ?? instructionMarkdown ?? instructionReference,
+            singleChoice<InstructionXServiceRequestPatientInstructionBuilder>(
+                'ServiceRequestPatientInstructionBuilder.instruction[x]',
+                [instructionX, instructionMarkdown, instructionReference]),
         super(
           objectPath: 'ServiceRequest.patientInstruction',
         );
@@ -3858,7 +3876,7 @@ class ServiceRequestPatientInstructionBuilder extends BackboneElementBuilder {
   factory ServiceRequestPatientInstructionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ServiceRequestPatientInstructionBuilder.fromJson(json);
     } else {
@@ -4184,10 +4202,11 @@ class ServiceRequestPatientInstructionBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      instructionX: instructionX ??
-          instructionMarkdown ??
-          instructionReference ??
-          this.instructionX,
+      instructionX:
+          singleChoice<InstructionXServiceRequestPatientInstructionBuilder>(
+                  'ServiceRequestPatientInstructionBuilder.instruction[x]',
+                  [instructionX, instructionMarkdown, instructionReference]) ??
+              this.instructionX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {

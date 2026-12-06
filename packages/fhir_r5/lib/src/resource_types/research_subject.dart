@@ -168,7 +168,7 @@ class ResearchSubject extends DomainResource {
   factory ResearchSubject.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubject.fromJson(json);
     } else {
@@ -703,7 +703,7 @@ class ResearchSubjectProgress extends BackboneElement {
   factory ResearchSubjectProgress.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ResearchSubjectProgress.fromJson(json);
     } else {

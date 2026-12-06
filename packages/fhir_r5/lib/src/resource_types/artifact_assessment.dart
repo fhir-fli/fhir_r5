@@ -12,7 +12,7 @@ class ArtifactAssessment extends DomainResource {
   /// Primary constructor for
   /// [ArtifactAssessment]
 
-  const ArtifactAssessment({
+  ArtifactAssessment({
     super.id,
     super.meta,
     super.implicitRules,
@@ -34,7 +34,9 @@ class ArtifactAssessment extends DomainResource {
     this.content,
     this.workflowStatus,
     this.disposition,
-  })  : citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
+  })  : citeAsX = singleChoice<CiteAsXArtifactAssessment>(
+            'ArtifactAssessment.citeAs[x]',
+            [citeAsX, citeAsReference, citeAsMarkdown]),
         super(
           resourceType: R5ResourceType.ArtifactAssessment,
         );
@@ -188,7 +190,7 @@ class ArtifactAssessment extends DomainResource {
   factory ArtifactAssessment.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessment.fromJson(json);
     } else {
@@ -852,7 +854,7 @@ class ArtifactAssessmentContent extends BackboneElement {
   factory ArtifactAssessmentContent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ArtifactAssessmentContent.fromJson(json);
     } else {

@@ -20,7 +20,7 @@ class Provenance extends DomainResource {
   /// Primary constructor for
   /// [Provenance]
 
-  const Provenance({
+  Provenance({
     super.id,
     super.meta,
     super.implicitRules,
@@ -44,7 +44,8 @@ class Provenance extends DomainResource {
     required this.agent,
     this.entity,
     this.signature,
-  })  : occurredX = occurredX ?? occurredPeriod ?? occurredDateTime,
+  })  : occurredX = singleChoice<OccurredXProvenance>('Provenance.occurred[x]',
+            [occurredX, occurredPeriod, occurredDateTime]),
         super(
           resourceType: R5ResourceType.Provenance,
         );
@@ -212,7 +213,7 @@ class Provenance extends DomainResource {
   factory Provenance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Provenance.fromJson(json);
     } else {
@@ -848,7 +849,7 @@ class ProvenanceAgent extends BackboneElement {
   factory ProvenanceAgent.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProvenanceAgent.fromJson(json);
     } else {
@@ -1197,7 +1198,7 @@ class ProvenanceEntity extends BackboneElement {
   factory ProvenanceEntity.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ProvenanceEntity.fromJson(json);
     } else {

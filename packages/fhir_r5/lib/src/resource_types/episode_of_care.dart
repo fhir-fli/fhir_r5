@@ -204,7 +204,7 @@ class EpisodeOfCare extends DomainResource {
   factory EpisodeOfCare.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCare.fromJson(json);
     } else {
@@ -802,7 +802,7 @@ class EpisodeOfCareStatusHistory extends BackboneElement {
   factory EpisodeOfCareStatusHistory.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareStatusHistory.fromJson(json);
     } else {
@@ -1105,7 +1105,7 @@ class EpisodeOfCareReason extends BackboneElement {
   factory EpisodeOfCareReason.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareReason.fromJson(json);
     } else {
@@ -1413,7 +1413,7 @@ class EpisodeOfCareDiagnosis extends BackboneElement {
   factory EpisodeOfCareDiagnosis.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EpisodeOfCareDiagnosis.fromJson(json);
     } else {

@@ -8,6 +8,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         PermissionResource,
         PermissionRule,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -192,7 +194,7 @@ class PermissionBuilder extends DomainResourceBuilder {
   factory PermissionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionBuilder.fromJson(json);
     } else {
@@ -1068,7 +1070,7 @@ class PermissionJustificationBuilder extends BackboneElementBuilder {
   factory PermissionJustificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionJustificationBuilder.fromJson(json);
     } else {
@@ -1553,7 +1555,7 @@ class PermissionRuleBuilder extends BackboneElementBuilder {
   factory PermissionRuleBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionRuleBuilder.fromJson(json);
     } else {
@@ -2129,7 +2131,7 @@ class PermissionDataBuilder extends BackboneElementBuilder {
   factory PermissionDataBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionDataBuilder.fromJson(json);
     } else {
@@ -2666,7 +2668,7 @@ class PermissionResourceBuilder extends BackboneElementBuilder {
   factory PermissionResourceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionResourceBuilder.fromJson(json);
     } else {
@@ -3145,7 +3147,7 @@ class PermissionActivityBuilder extends BackboneElementBuilder {
   factory PermissionActivityBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PermissionActivityBuilder.fromJson(json);
     } else {

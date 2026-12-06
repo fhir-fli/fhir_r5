@@ -10,7 +10,7 @@ class ExampleScenario extends CanonicalResource {
   /// Primary constructor for
   /// [ExampleScenario]
 
-  const ExampleScenario({
+  ExampleScenario({
     super.id,
     super.meta,
     super.implicitRules,
@@ -41,9 +41,12 @@ class ExampleScenario extends CanonicalResource {
     this.actor,
     this.instance,
     this.process,
-  })  : versionAlgorithmX = versionAlgorithmX ??
-            versionAlgorithmString ??
-            versionAlgorithmCoding,
+  })  : versionAlgorithmX = singleChoice<VersionAlgorithmXExampleScenario>(
+            'ExampleScenario.versionAlgorithm[x]', [
+          versionAlgorithmX,
+          versionAlgorithmString,
+          versionAlgorithmCoding
+        ]),
         super(
           resourceType: R5ResourceType.ExampleScenario,
         );
@@ -249,7 +252,7 @@ class ExampleScenario extends CanonicalResource {
   factory ExampleScenario.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenario.fromJson(json);
     } else {
@@ -978,7 +981,7 @@ class ExampleScenarioActor extends BackboneElement {
   factory ExampleScenarioActor.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioActor.fromJson(json);
     } else {
@@ -1238,7 +1241,7 @@ class ExampleScenarioInstance extends BackboneElement {
   /// Primary constructor for
   /// [ExampleScenarioInstance]
 
-  const ExampleScenarioInstance({
+  ExampleScenarioInstance({
     super.id,
     super.extension_,
     super.modifierExtension,
@@ -1254,9 +1257,13 @@ class ExampleScenarioInstance extends BackboneElement {
     this.version,
     this.containedInstance,
     super.disallowExtensions,
-  })  : structureProfileX = structureProfileX ??
-            structureProfileCanonical ??
-            structureProfileUri,
+  })  : structureProfileX =
+            singleChoice<StructureProfileXExampleScenarioInstance>(
+                'ExampleScenarioInstance.structureProfile[x]', [
+          structureProfileX,
+          structureProfileCanonical,
+          structureProfileUri
+        ]),
         super();
 
   /// Factory constructor that accepts [Map<String, dynamic>] as an argument
@@ -1368,7 +1375,7 @@ class ExampleScenarioInstance extends BackboneElement {
   factory ExampleScenarioInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioInstance.fromJson(json);
     } else {
@@ -1839,7 +1846,7 @@ class ExampleScenarioVersion extends BackboneElement {
   factory ExampleScenarioVersion.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioVersion.fromJson(json);
     } else {
@@ -2180,7 +2187,7 @@ class ExampleScenarioContainedInstance extends BackboneElement {
   factory ExampleScenarioContainedInstance.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioContainedInstance.fromJson(json);
     } else {
@@ -2504,7 +2511,7 @@ class ExampleScenarioProcess extends BackboneElement {
   factory ExampleScenarioProcess.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioProcess.fromJson(json);
     } else {
@@ -2890,7 +2897,7 @@ class ExampleScenarioStep extends BackboneElement {
   factory ExampleScenarioStep.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioStep.fromJson(json);
     } else {
@@ -3315,7 +3322,7 @@ class ExampleScenarioOperation extends BackboneElement {
   factory ExampleScenarioOperation.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioOperation.fromJson(json);
     } else {
@@ -3761,7 +3768,7 @@ class ExampleScenarioAlternative extends BackboneElement {
   factory ExampleScenarioAlternative.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ExampleScenarioAlternative.fromJson(json);
     } else {

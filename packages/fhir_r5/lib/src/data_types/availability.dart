@@ -93,7 +93,7 @@ class Availability extends DataType
   factory Availability.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return Availability.fromJson(json);
     } else {
@@ -385,7 +385,7 @@ class AvailabilityAvailableTime extends Element {
   factory AvailabilityAvailableTime.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AvailabilityAvailableTime.fromJson(json);
     } else {
@@ -703,7 +703,7 @@ class AvailabilityNotAvailableTime extends Element {
   factory AvailabilityNotAvailableTime.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return AvailabilityNotAvailableTime.fromJson(json);
     } else {

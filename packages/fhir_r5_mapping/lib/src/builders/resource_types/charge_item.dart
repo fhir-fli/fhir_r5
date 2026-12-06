@@ -4,6 +4,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         ChargeItem,
         ChargeItemPerformer,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -58,10 +60,13 @@ class ChargeItemBuilder extends DomainResourceBuilder {
     this.account,
     this.note,
     this.supportingInformation,
-  })  : occurrenceX = occurrenceX ??
-            occurrenceDateTime ??
-            occurrencePeriod ??
-            occurrenceTiming,
+  })  : occurrenceX = singleChoice<OccurrenceXChargeItemBuilder>(
+            'ChargeItemBuilder.occurrence[x]', [
+          occurrenceX,
+          occurrenceDateTime,
+          occurrencePeriod,
+          occurrenceTiming
+        ]),
         super(
           objectPath: 'ChargeItem',
           resourceType: R5ResourceType.ChargeItem,
@@ -373,7 +378,7 @@ class ChargeItemBuilder extends DomainResourceBuilder {
   factory ChargeItemBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemBuilder.fromJson(json);
     } else {
@@ -1732,10 +1737,13 @@ class ChargeItemBuilder extends DomainResourceBuilder {
       code: code ?? this.code,
       subject: subject ?? this.subject,
       encounter: encounter ?? this.encounter,
-      occurrenceX: occurrenceX ??
-          occurrenceDateTime ??
-          occurrencePeriod ??
-          occurrenceTiming ??
+      occurrenceX: singleChoice<OccurrenceXChargeItemBuilder>(
+              'ChargeItemBuilder.occurrence[x]', [
+            occurrenceX,
+            occurrenceDateTime,
+            occurrencePeriod,
+            occurrenceTiming
+          ]) ??
           this.occurrenceX,
       performer: performer ?? this.performer,
       performingOrganization:
@@ -2091,7 +2099,7 @@ class ChargeItemPerformerBuilder extends BackboneElementBuilder {
   factory ChargeItemPerformerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return ChargeItemPerformerBuilder.fromJson(json);
     } else {

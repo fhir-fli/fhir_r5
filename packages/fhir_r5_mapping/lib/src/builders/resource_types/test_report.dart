@@ -13,6 +13,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         TestReportSetup,
         TestReportTeardown,
         TestReportTest,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -238,7 +240,7 @@ class TestReportBuilder extends DomainResourceBuilder {
   factory TestReportBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportBuilder.fromJson(json);
     } else {
@@ -1319,7 +1321,7 @@ class TestReportParticipantBuilder extends BackboneElementBuilder {
   factory TestReportParticipantBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportParticipantBuilder.fromJson(json);
     } else {
@@ -1833,7 +1835,7 @@ class TestReportSetupBuilder extends BackboneElementBuilder {
   factory TestReportSetupBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportSetupBuilder.fromJson(json);
     } else {
@@ -2250,7 +2252,7 @@ class TestReportActionBuilder extends BackboneElementBuilder {
   factory TestReportActionBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportActionBuilder.fromJson(json);
     } else {
@@ -2701,7 +2703,7 @@ class TestReportOperationBuilder extends BackboneElementBuilder {
   factory TestReportOperationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportOperationBuilder.fromJson(json);
     } else {
@@ -3235,7 +3237,7 @@ class TestReportAssertBuilder extends BackboneElementBuilder {
   factory TestReportAssertBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAssertBuilder.fromJson(json);
     } else {
@@ -3708,7 +3710,9 @@ class TestReportRequirementBuilder extends BackboneElementBuilder {
     FhirUriBuilder? linkUri,
     FhirCanonicalBuilder? linkCanonical,
     super.disallowExtensions,
-  })  : linkX = linkX ?? linkUri ?? linkCanonical,
+  })  : linkX = singleChoice<LinkXTestReportRequirementBuilder>(
+            'TestReportRequirementBuilder.link[x]',
+            [linkX, linkUri, linkCanonical]),
         super(
           objectPath: 'TestReport.setup.action.assert.requirement',
         );
@@ -3791,7 +3795,7 @@ class TestReportRequirementBuilder extends BackboneElementBuilder {
   factory TestReportRequirementBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportRequirementBuilder.fromJson(json);
     } else {
@@ -4116,7 +4120,10 @@ class TestReportRequirementBuilder extends BackboneElementBuilder {
       id: id ?? this.id,
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
-      linkX: linkX ?? linkUri ?? linkCanonical ?? this.linkX,
+      linkX: singleChoice<LinkXTestReportRequirementBuilder>(
+              'TestReportRequirementBuilder.link[x]',
+              [linkX, linkUri, linkCanonical]) ??
+          this.linkX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
     if (userData != null) {
@@ -4282,7 +4289,7 @@ class TestReportTestBuilder extends BackboneElementBuilder {
   factory TestReportTestBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportTestBuilder.fromJson(json);
     } else {
@@ -4791,7 +4798,7 @@ class TestReportAction1Builder extends BackboneElementBuilder {
   factory TestReportAction1Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAction1Builder.fromJson(json);
     } else {
@@ -5233,7 +5240,7 @@ class TestReportTeardownBuilder extends BackboneElementBuilder {
   factory TestReportTeardownBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportTeardownBuilder.fromJson(json);
     } else {
@@ -5645,7 +5652,7 @@ class TestReportAction2Builder extends BackboneElementBuilder {
   factory TestReportAction2Builder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return TestReportAction2Builder.fromJson(json);
     } else {

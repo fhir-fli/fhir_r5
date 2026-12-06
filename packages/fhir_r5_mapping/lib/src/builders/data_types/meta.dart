@@ -1,5 +1,6 @@
 import 'dart:convert';
-import 'package:fhir_r5/fhir_r5.dart' show FhirMeta, yamlMapToJson, yamlToJson;
+import 'package:fhir_r5/fhir_r5.dart'
+    show FhirMeta, fhirJsonDecode, singleChoice, yamlMapToJson, yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 import 'package:yaml/yaml.dart';
 
@@ -138,7 +139,7 @@ class FhirMetaBuilder extends DataTypeBuilder
   factory FhirMetaBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return FhirMetaBuilder.fromJson(json);
     } else {

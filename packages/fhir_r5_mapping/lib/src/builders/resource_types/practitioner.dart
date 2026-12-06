@@ -5,6 +5,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         PractitionerCommunication,
         PractitionerQualification,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -39,7 +41,9 @@ class PractitionerBuilder extends DomainResourceBuilder {
     this.photo,
     this.qualification,
     this.communication,
-  })  : deceasedX = deceasedX ?? deceasedBoolean ?? deceasedDateTime,
+  })  : deceasedX = singleChoice<DeceasedXPractitionerBuilder>(
+            'PractitionerBuilder.deceased[x]',
+            [deceasedX, deceasedBoolean, deceasedDateTime]),
         super(
           objectPath: 'Practitioner',
           resourceType: R5ResourceType.Practitioner,
@@ -244,7 +248,7 @@ class PractitionerBuilder extends DomainResourceBuilder {
   factory PractitionerBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerBuilder.fromJson(json);
     } else {
@@ -1093,8 +1097,10 @@ class PractitionerBuilder extends DomainResourceBuilder {
       telecom: telecom ?? this.telecom,
       gender: gender ?? this.gender,
       birthDate: birthDate ?? this.birthDate,
-      deceasedX:
-          deceasedX ?? deceasedBoolean ?? deceasedDateTime ?? this.deceasedX,
+      deceasedX: singleChoice<DeceasedXPractitionerBuilder>(
+              'PractitionerBuilder.deceased[x]',
+              [deceasedX, deceasedBoolean, deceasedDateTime]) ??
+          this.deceasedX,
       address: address ?? this.address,
       photo: photo ?? this.photo,
       qualification: qualification ?? this.qualification,
@@ -1367,7 +1373,7 @@ class PractitionerQualificationBuilder extends BackboneElementBuilder {
   factory PractitionerQualificationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerQualificationBuilder.fromJson(json);
     } else {
@@ -1891,7 +1897,7 @@ class PractitionerCommunicationBuilder extends BackboneElementBuilder {
   factory PractitionerCommunicationBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return PractitionerCommunicationBuilder.fromJson(json);
     } else {

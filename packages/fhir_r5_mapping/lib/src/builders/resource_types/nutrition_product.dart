@@ -7,6 +7,8 @@ import 'package:fhir_r5/fhir_r5.dart'
         NutritionProductInstance,
         NutritionProductNutrient,
         R5ResourceType,
+        fhirJsonDecode,
+        singleChoice,
         yamlMapToJson,
         yamlToJson;
 import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
@@ -239,7 +241,7 @@ class NutritionProductBuilder extends DomainResourceBuilder {
   factory NutritionProductBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductBuilder.fromJson(json);
     } else {
@@ -1214,7 +1216,7 @@ class NutritionProductNutrientBuilder extends BackboneElementBuilder {
   factory NutritionProductNutrientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductNutrientBuilder.fromJson(json);
     } else {
@@ -1673,7 +1675,7 @@ class NutritionProductIngredientBuilder extends BackboneElementBuilder {
   factory NutritionProductIngredientBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductIngredientBuilder.fromJson(json);
     } else {
@@ -2045,13 +2047,16 @@ class NutritionProductCharacteristicBuilder extends BackboneElementBuilder {
     AttachmentBuilder? valueAttachment,
     FhirBooleanBuilder? valueBoolean,
     super.disallowExtensions,
-  })  : valueX = valueX ??
-            valueCodeableConcept ??
-            valueString ??
-            valueQuantity ??
-            valueBase64Binary ??
-            valueAttachment ??
-            valueBoolean,
+  })  : valueX = singleChoice<ValueXNutritionProductCharacteristicBuilder>(
+            'NutritionProductCharacteristicBuilder.value[x]', [
+          valueX,
+          valueCodeableConcept,
+          valueString,
+          valueQuantity,
+          valueBase64Binary,
+          valueAttachment,
+          valueBoolean
+        ]),
         super(
           objectPath: 'NutritionProduct.characteristic',
         );
@@ -2148,7 +2153,7 @@ class NutritionProductCharacteristicBuilder extends BackboneElementBuilder {
   factory NutritionProductCharacteristicBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductCharacteristicBuilder.fromJson(json);
     } else {
@@ -2618,13 +2623,16 @@ class NutritionProductCharacteristicBuilder extends BackboneElementBuilder {
       extension_: extension_ ?? this.extension_,
       modifierExtension: modifierExtension ?? this.modifierExtension,
       type: type ?? this.type,
-      valueX: valueX ??
-          valueCodeableConcept ??
-          valueString ??
-          valueQuantity ??
-          valueBase64Binary ??
-          valueAttachment ??
-          valueBoolean ??
+      valueX: singleChoice<ValueXNutritionProductCharacteristicBuilder>(
+              'NutritionProductCharacteristicBuilder.value[x]', [
+            valueX,
+            valueCodeableConcept,
+            valueString,
+            valueQuantity,
+            valueBase64Binary,
+            valueAttachment,
+            valueBoolean
+          ]) ??
           this.valueX,
     )..objectPath = newObjectPath;
     // Copy user data and annotations
@@ -2825,7 +2833,7 @@ class NutritionProductInstanceBuilder extends BackboneElementBuilder {
   factory NutritionProductInstanceBuilder.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return NutritionProductInstanceBuilder.fromJson(json);
     } else {

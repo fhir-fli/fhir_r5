@@ -13,7 +13,7 @@ class EvidenceReport extends MetadataResource {
   /// Primary constructor for
   /// [EvidenceReport]
 
-  const EvidenceReport({
+  EvidenceReport({
     super.id,
     super.meta,
     super.implicitRules,
@@ -42,7 +42,9 @@ class EvidenceReport extends MetadataResource {
     super.endorser,
     this.relatesTo,
     this.section,
-  })  : citeAsX = citeAsX ?? citeAsReference ?? citeAsMarkdown,
+  })  : citeAsX = singleChoice<CiteAsXEvidenceReport>(
+            'EvidenceReport.citeAs[x]',
+            [citeAsX, citeAsReference, citeAsMarkdown]),
         super(
           resourceType: R5ResourceType.EvidenceReport,
         );
@@ -247,7 +249,7 @@ class EvidenceReport extends MetadataResource {
   factory EvidenceReport.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReport.fromJson(json);
     } else {
@@ -921,7 +923,7 @@ class EvidenceReportSubject extends BackboneElement {
   factory EvidenceReportSubject.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportSubject.fromJson(json);
     } else {
@@ -1241,7 +1243,7 @@ class EvidenceReportCharacteristic extends BackboneElement {
   factory EvidenceReportCharacteristic.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportCharacteristic.fromJson(json);
     } else {
@@ -1619,7 +1621,7 @@ class EvidenceReportRelatesTo extends BackboneElement {
   factory EvidenceReportRelatesTo.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportRelatesTo.fromJson(json);
     } else {
@@ -1931,7 +1933,7 @@ class EvidenceReportTarget extends BackboneElement {
   factory EvidenceReportTarget.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportTarget.fromJson(json);
     } else {
@@ -2342,7 +2344,7 @@ class EvidenceReportSection extends BackboneElement {
   factory EvidenceReportSection.fromJsonString(
     String source,
   ) {
-    final dynamic json = jsonDecode(source);
+    final dynamic json = fhirJsonDecode(source);
     if (json is Map<String, dynamic>) {
       return EvidenceReportSection.fromJson(json);
     } else {
