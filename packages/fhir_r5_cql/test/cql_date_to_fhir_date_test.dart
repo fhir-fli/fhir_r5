@@ -1,0 +1,24 @@
+// A CqlDate becomes a FhirDate from its parts. A CqlDate built from a UTC
+// DateTime writes its string as "2025-03-07TZ"; fhir_r5 no longer reads a
+// date off the front of a longer string, so converting by the string threw.
+import 'package:cql/cql.dart';
+import 'package:fhir_r5/fhir_r5.dart' as r5;
+import 'package:fhir_r5_cql/fhir_r5_cql.dart';
+import 'package:test/test.dart';
+
+void main() {
+  const mr = R5ModelResolver();
+
+  test('a CqlDate from a UTC DateTime', () {
+    final date = mr.fromCqlSystemType(
+      CqlDate.fromDateTime(DateTime.utc(2025, 3, 7, 10)),
+    );
+    expect(date, isA<r5.FhirDate>());
+    expect((date as r5.FhirDate).valueString, '2025-03-07');
+  });
+
+  test('a partial CqlDate keeps its precision', () {
+    final date = mr.fromCqlSystemType(CqlDate.fromString('2025-03'));
+    expect((date as r5.FhirDate).valueString, '2025-03');
+  });
+}
