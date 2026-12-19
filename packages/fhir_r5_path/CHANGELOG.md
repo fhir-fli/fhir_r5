@@ -1,5 +1,10 @@
 # fhir_r5_path
 
+## [0.17.0]
+
+- Requires fhir_r5 0.17.0, whose `uuid` is FHIR's: `urn:uuid:` and
+  lower-case hex; a bare UUID is refused. No code change.
+
 ## [0.16.0]
 
 - Requires fhir_r5 0.16.0 and fhir_path 0.15.15 (its date fixes: toDate,
