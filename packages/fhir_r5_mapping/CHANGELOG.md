@@ -1,6 +1,6 @@
 # fhir_r5_mapping
 
-## Unreleased
+## [0.17.0]
 
 - Breaking: `FhirUuidBuilder` holds a uuid as FHIR defines it,
   `urn:uuid:` and lower-case hex, as `FhirUuid` in fhir_r5 does; a bare
