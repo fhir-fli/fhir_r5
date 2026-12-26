@@ -205,9 +205,7 @@ enum RelatedArtifactTypeExpandedBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static RelatedArtifactTypeExpandedBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static RelatedArtifactTypeExpandedBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -215,9 +213,7 @@ enum RelatedArtifactTypeExpandedBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static RelatedArtifactTypeExpandedBuilderEnum? fromString(
-    String? value,
-  ) {
+  static RelatedArtifactTypeExpandedBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

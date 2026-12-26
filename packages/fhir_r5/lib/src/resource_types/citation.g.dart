@@ -416,14 +416,14 @@ abstract class $CitationCitedArtifactCopyWith<T>
     FhirDateTime? dateAccessed,
     CitationVersion? version,
     List<CodeableConcept>? currentState,
-    List<CitationStatusDate>? statusDate,
+    List<CitationStatusDate1>? statusDate,
     List<CitationTitle>? title,
     List<CitationAbstract>? abstract_,
     CitationPart? part_,
     List<CitationRelatesTo>? relatesTo,
     List<CitationPublicationForm>? publicationForm,
     List<CitationWebLocation>? webLocation,
-    List<CitationClassification>? classification,
+    List<CitationClassification1>? classification,
     CitationContributorship? contributorship,
     List<Annotation>? note,
     bool? disallowExtensions,
@@ -485,7 +485,7 @@ class _$CitationCitedArtifactCopyWithImpl<T>
             : currentState as List<CodeableConcept>?,
         statusDate: identical(statusDate, fhirSentinel)
             ? _value.statusDate
-            : statusDate as List<CitationStatusDate>?,
+            : statusDate as List<CitationStatusDate1>?,
         title: identical(title, fhirSentinel)
             ? _value.title
             : title as List<CitationTitle>?,
@@ -506,7 +506,7 @@ class _$CitationCitedArtifactCopyWithImpl<T>
             : webLocation as List<CitationWebLocation>?,
         classification: identical(classification, fhirSentinel)
             ? _value.classification
-            : classification as List<CitationClassification>?,
+            : classification as List<CitationClassification1>?,
         contributorship: identical(contributorship, fhirSentinel)
             ? _value.contributorship
             : contributorship as CitationContributorship?,

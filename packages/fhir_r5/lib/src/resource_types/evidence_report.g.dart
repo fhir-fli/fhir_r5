@@ -35,11 +35,11 @@ abstract class $EvidenceReportCopyWith<T> extends $MetadataResourceCopyWith<T> {
     List<ContactDetail>? endorser,
     List<EvidenceReportRelatesTo>? relatesTo,
     List<EvidenceReportSection>? section,
+    FhirString? version,
+    FhirBoolean? experimental,
     FhirDateTime? date,
     FhirMarkdown? description,
-    FhirBoolean? experimental,
     List<CodeableConcept>? jurisdiction,
-    FhirString? version,
     bool? disallowExtensions,
   });
 }
@@ -78,11 +78,11 @@ class _$EvidenceReportCopyWithImpl<T> implements $EvidenceReportCopyWith<T> {
     Object? endorser = fhirSentinel,
     Object? relatesTo = fhirSentinel,
     Object? section = fhirSentinel,
+    Object? version = fhirSentinel,
+    Object? experimental = fhirSentinel,
     Object? date = fhirSentinel,
     Object? description = fhirSentinel,
-    Object? experimental = fhirSentinel,
     Object? jurisdiction = fhirSentinel,
-    Object? version = fhirSentinel,
     Object? disallowExtensions = fhirSentinel,
   }) {
     return _then(

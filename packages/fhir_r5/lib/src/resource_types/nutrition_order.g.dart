@@ -461,7 +461,7 @@ abstract class $NutritionOrderSupplementCopyWith<T>
     List<FhirExtension>? modifierExtension,
     CodeableReference? type,
     FhirString? productName,
-    NutritionOrderSchedule? schedule,
+    NutritionOrderSchedule1? schedule,
     Quantity? quantity,
     FhirString? instruction,
     bool? disallowExtensions,
@@ -504,7 +504,7 @@ class _$NutritionOrderSupplementCopyWithImpl<T>
             : productName as FhirString?,
         schedule: identical(schedule, fhirSentinel)
             ? _value.schedule
-            : schedule as NutritionOrderSchedule?,
+            : schedule as NutritionOrderSchedule1?,
         quantity: identical(quantity, fhirSentinel)
             ? _value.quantity
             : quantity as Quantity?,
@@ -763,7 +763,7 @@ abstract class $NutritionOrderAdministrationCopyWith<T>
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    NutritionOrderSchedule? schedule,
+    NutritionOrderSchedule2? schedule,
     Quantity? quantity,
     RateXNutritionOrderAdministration? rateX,
     bool? disallowExtensions,
@@ -798,7 +798,7 @@ class _$NutritionOrderAdministrationCopyWithImpl<T>
             : modifierExtension as List<FhirExtension>?,
         schedule: identical(schedule, fhirSentinel)
             ? _value.schedule
-            : schedule as NutritionOrderSchedule?,
+            : schedule as NutritionOrderSchedule2?,
         quantity: identical(quantity, fhirSentinel)
             ? _value.quantity
             : quantity as Quantity?,

@@ -67,7 +67,11 @@ class EvidenceVariable extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return EvidenceVariable(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',

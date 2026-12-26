@@ -41,7 +41,7 @@ class Measure extends MetadataResource {
     super.useContext,
     super.jurisdiction,
     this.purpose,
-    super.usage,
+    this.usage,
     this.copyright,
     this.copyrightLabel,
     super.approvalDate,
@@ -85,7 +85,11 @@ class Measure extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return Measure(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -491,6 +495,11 @@ class Measure extends MetadataResource {
   /// Explanation of why this measure is needed and why it has been designed
   /// as it has.
   final FhirMarkdown? purpose;
+
+  /// [usage]
+  /// A detailed description, from a clinical perspective, of how the measure
+  /// is used.
+  final FhirMarkdown? usage;
 
   /// [copyright]
   /// A copyright statement relating to the measure and/or its contents.

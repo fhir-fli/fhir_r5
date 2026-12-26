@@ -41,7 +41,7 @@ class EventDefinition extends MetadataResource {
     super.useContext,
     super.jurisdiction,
     this.purpose,
-    super.usage,
+    this.usage,
     this.copyright,
     this.copyrightLabel,
     super.approvalDate,
@@ -72,7 +72,11 @@ class EventDefinition extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return EventDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -385,6 +389,11 @@ class EventDefinition extends MetadataResource {
   /// Explanation of why this event definition is needed and why it has been
   /// designed as it has.
   final FhirMarkdown? purpose;
+
+  /// [usage]
+  /// A detailed description of how the event definition is used from a
+  /// clinical perspective.
+  final FhirMarkdown? usage;
 
   /// [copyright]
   /// A copyright statement relating to the event definition and/or its
