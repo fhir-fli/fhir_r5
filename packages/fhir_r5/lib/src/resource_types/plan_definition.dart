@@ -46,7 +46,7 @@ class PlanDefinition extends MetadataResource {
     super.useContext,
     super.jurisdiction,
     this.purpose,
-    super.usage,
+    this.usage,
     this.copyright,
     this.copyrightLabel,
     super.approvalDate,
@@ -90,7 +90,11 @@ class PlanDefinition extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return PlanDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -448,6 +452,11 @@ class PlanDefinition extends MetadataResource {
   /// Explanation of why this plan definition is needed and why it has been
   /// designed as it has.
   final FhirMarkdown? purpose;
+
+  /// [usage]
+  /// A detailed description of how the plan definition is used from a
+  /// clinical perspective.
+  final FhirMarkdown? usage;
 
   /// [copyright]
   /// A copyright statement relating to the plan definition and/or its

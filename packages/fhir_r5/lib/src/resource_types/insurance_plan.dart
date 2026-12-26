@@ -42,7 +42,11 @@ class InsurancePlan extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return InsurancePlan(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -2517,8 +2521,8 @@ class InsurancePlanSpecificCost extends BackboneElement {
         CodeableConcept.fromJson,
       )!,
       benefit: (json['benefit'] as List<dynamic>?)
-          ?.map<InsurancePlanBenefit>(
-            (v) => InsurancePlanBenefit.fromJson(
+          ?.map<InsurancePlanBenefit1>(
+            (v) => InsurancePlanBenefit1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -2575,7 +2579,7 @@ class InsurancePlanSpecificCost extends BackboneElement {
 
   /// [benefit]
   /// List of the specific benefits under this category of benefit.
-  final List<InsurancePlanBenefit>? benefit;
+  final List<InsurancePlanBenefit1>? benefit;
   @override
   Map<String, dynamic> toJson() {
     final json = <String, dynamic>{};
@@ -2766,7 +2770,7 @@ class InsurancePlanSpecificCost extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<InsurancePlanBenefit>(
+    if (!FhirBase.listEquals<InsurancePlanBenefit1>(
       benefit,
       o.benefit,
     )) {

@@ -250,7 +250,7 @@ abstract class $TestPlanTestCaseCopyWith<T>
     List<FhirExtension>? modifierExtension,
     FhirInteger? sequence,
     List<Reference>? scope,
-    List<TestPlanDependency>? dependency,
+    List<TestPlanDependency1>? dependency,
     List<TestPlanTestRun>? testRun,
     List<TestPlanTestData>? testData,
     List<TestPlanAssertion>? assertion,
@@ -295,7 +295,7 @@ class _$TestPlanTestCaseCopyWithImpl<T>
             : scope as List<Reference>?,
         dependency: identical(dependency, fhirSentinel)
             ? _value.dependency
-            : dependency as List<TestPlanDependency>?,
+            : dependency as List<TestPlanDependency1>?,
         testRun: identical(testRun, fhirSentinel)
             ? _value.testRun
             : testRun as List<TestPlanTestRun>?,

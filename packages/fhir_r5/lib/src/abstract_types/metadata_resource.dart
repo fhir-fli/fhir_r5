@@ -26,7 +26,6 @@ abstract class MetadataResource extends CanonicalResource {
     super.description,
     super.useContext,
     super.jurisdiction,
-    this.usage,
     this.approvalDate,
     this.lastReviewDate,
     this.effectivePeriod,
@@ -45,9 +44,6 @@ abstract class MetadataResource extends CanonicalResource {
 
   @override
   String get fhirType => 'MetadataResource';
-
-  /// The clinical usage of the resource.
-  final FhirMarkdown? usage;
 
   /// The date when the resource was approved by the publisher.
   final FhirDate? approvalDate;
@@ -88,7 +84,6 @@ abstract class MetadataResource extends CanonicalResource {
       }
     }
 
-    writeNotNull('usage', usage?.toJson());
     writeNotNull('approvalDate', approvalDate?.toJson());
     writeNotNull('lastReviewDate', lastReviewDate?.toJson());
     writeNotNull('effectivePeriod', effectivePeriod?.toJson());

@@ -44,7 +44,7 @@ class Library extends MetadataResource {
     super.useContext,
     super.jurisdiction,
     this.purpose,
-    super.usage,
+    this.usage,
     this.copyright,
     this.copyrightLabel,
     super.approvalDate,
@@ -76,7 +76,11 @@ class Library extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return Library(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -414,6 +418,11 @@ class Library extends MetadataResource {
   /// Explanation of why this library is needed and why it has been designed
   /// as it has.
   final FhirMarkdown? purpose;
+
+  /// [usage]
+  /// A detailed description of how the library is used from a clinical
+  /// perspective.
+  final FhirMarkdown? usage;
 
   /// [copyright]
   /// A copyright statement relating to the library and/or its contents.

@@ -43,7 +43,7 @@ class ActivityDefinition extends MetadataResource {
     super.useContext,
     super.jurisdiction,
     this.purpose,
-    super.usage,
+    this.usage,
     this.copyright,
     this.copyrightLabel,
     super.approvalDate,
@@ -114,7 +114,11 @@ class ActivityDefinition extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return ActivityDefinition(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -546,6 +550,11 @@ class ActivityDefinition extends MetadataResource {
   /// Explanation of why this activity definition is needed and why it has
   /// been designed as it has.
   final FhirMarkdown? purpose;
+
+  /// [usage]
+  /// A detailed description of how the activity definition is used from a
+  /// clinical perspective.
+  final FhirMarkdown? usage;
 
   /// [copyright]
   /// A copyright statement relating to the activity definition and/or its

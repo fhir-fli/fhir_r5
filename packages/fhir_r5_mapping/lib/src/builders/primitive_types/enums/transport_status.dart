@@ -45,9 +45,7 @@ enum TransportStatusBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TransportStatusBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TransportStatusBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum TransportStatusBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TransportStatusBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TransportStatusBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

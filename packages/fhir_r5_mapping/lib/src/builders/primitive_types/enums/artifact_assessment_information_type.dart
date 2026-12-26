@@ -45,9 +45,7 @@ enum ArtifactAssessmentInformationTypeBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static ArtifactAssessmentInformationTypeBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static ArtifactAssessmentInformationTypeBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -56,8 +54,7 @@ enum ArtifactAssessmentInformationTypeBuilderEnum {
 
   /// Converts a string to the corresponding enum value.
   static ArtifactAssessmentInformationTypeBuilderEnum? fromString(
-    String? value,
-  ) {
+      String? value) {
     if (value == null) {
       return null;
     }

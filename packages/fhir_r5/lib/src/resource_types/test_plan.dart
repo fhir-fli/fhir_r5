@@ -59,7 +59,11 @@ class TestPlan extends CanonicalResource {
     Map<String, dynamic> json,
   ) {
     return TestPlan(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -1325,8 +1329,8 @@ class TestPlanTestCase extends BackboneElement {
           )
           .toList(),
       dependency: (json['dependency'] as List<dynamic>?)
-          ?.map<TestPlanDependency>(
-            (v) => TestPlanDependency.fromJson(
+          ?.map<TestPlanDependency1>(
+            (v) => TestPlanDependency1.fromJson(
               {...v as Map<String, dynamic>},
             ),
           )
@@ -1410,7 +1414,7 @@ class TestPlanTestCase extends BackboneElement {
   /// [dependency]
   /// The required criteria to execute the test case - e.g. preconditions,
   /// previous tests.
-  final List<TestPlanDependency>? dependency;
+  final List<TestPlanDependency1>? dependency;
 
   /// [testRun]
   /// The actual test to be executed.
@@ -1658,7 +1662,7 @@ class TestPlanTestCase extends BackboneElement {
     )) {
       return false;
     }
-    if (!FhirBase.listEquals<TestPlanDependency>(
+    if (!FhirBase.listEquals<TestPlanDependency1>(
       dependency,
       o.dependency,
     )) {

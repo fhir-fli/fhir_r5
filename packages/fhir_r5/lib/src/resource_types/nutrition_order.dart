@@ -52,7 +52,11 @@ class NutritionOrder extends DomainResource {
     Map<String, dynamic> json,
   ) {
     return NutritionOrder(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -2395,10 +2399,10 @@ class NutritionOrderSupplement extends BackboneElement {
         'productName',
         FhirString.fromJson,
       ),
-      schedule: JsonParser.parseObject<NutritionOrderSchedule>(
+      schedule: JsonParser.parseObject<NutritionOrderSchedule1>(
         json,
         'schedule',
-        NutritionOrderSchedule.fromJson,
+        NutritionOrderSchedule1.fromJson,
       ),
       quantity: JsonParser.parseObject<Quantity>(
         json,
@@ -2467,7 +2471,7 @@ class NutritionOrderSupplement extends BackboneElement {
 
   /// [schedule]
   /// Schedule information for a supplement.
-  final NutritionOrderSchedule? schedule;
+  final NutritionOrderSchedule1? schedule;
 
   /// [quantity]
   /// The amount of the nutritional supplement to be given.
@@ -3941,10 +3945,10 @@ class NutritionOrderAdministration extends BackboneElement {
             ),
           )
           .toList(),
-      schedule: JsonParser.parseObject<NutritionOrderSchedule>(
+      schedule: JsonParser.parseObject<NutritionOrderSchedule2>(
         json,
         'schedule',
-        NutritionOrderSchedule.fromJson,
+        NutritionOrderSchedule2.fromJson,
       ),
       quantity: JsonParser.parseObject<Quantity>(
         json,
@@ -4005,7 +4009,7 @@ class NutritionOrderAdministration extends BackboneElement {
 
   /// [schedule]
   /// Schedule information for an enteral formula.
-  final NutritionOrderSchedule? schedule;
+  final NutritionOrderSchedule2? schedule;
 
   /// [quantity]
   /// The volume of formula to provide to the patient per the specified
