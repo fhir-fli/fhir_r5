@@ -3,7 +3,7 @@ import 'package:fhir_r5_mapping/fhir_r5_mapping.dart';
 
 /// Creates a new [id] for the Resources that's passed
 ResourceBuilder resourceWithNewId(ResourceBuilder resource) {
-  final newId = generateNewUuidFhirString();
+  final newId = generateNewUuidFhirId();
   switch (resource.resourceType) {
     case R5ResourceType.Account:
       return (resource as AccountBuilder).copyWith(id: newId);

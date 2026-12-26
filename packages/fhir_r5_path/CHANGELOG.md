@@ -1,5 +1,10 @@
 # fhir_r5_path
 
+## [0.18.0]
+
+- Requires fhir_r5 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
+- No code change.
+
 ## [0.17.2]
 
 - Allows fhir_path 0.16.0, whose host interface lets `conformsTo()` be

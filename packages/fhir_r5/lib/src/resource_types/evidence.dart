@@ -75,11 +75,7 @@ class Evidence extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return Evidence(
-      id: JsonParser.parsePrimitive<FhirString>(
-        json,
-        'id',
-        FhirString.fromJson,
-      ),
+      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
