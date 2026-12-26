@@ -1,7 +1,8 @@
 # fhir_r5_mapping
 
-## Unreleased
+## [0.19.0]
 
+- Requires fhir_r5 0.19.0: backbone fields use the class of their own path (see the fhir_r5 changelog).
 - Builders regenerated from fhir_generator: the same backbone and
   choice-interface types as fhir_r5 (see its changelog); copyWith takes
   every base-class parameter; builder primitives import the JSON number

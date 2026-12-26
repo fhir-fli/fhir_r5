@@ -1,5 +1,10 @@
 # fhir_r5_cds_hooks
 
+## [0.19.0]
+
+- Requires fhir_r5 0.19.0: backbone fields use the class of their own path (see the fhir_r5 changelog).
+- No code change.
+
 ## [0.18.0]
 
 - Requires fhir_r5 0.18.0: resource `id` is `FhirId`, `Extension.url` is `FhirUri`.
