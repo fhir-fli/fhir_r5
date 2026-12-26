@@ -105,9 +105,7 @@ enum TypeRestfulInteractionBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TypeRestfulInteractionBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TypeRestfulInteractionBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -115,9 +113,7 @@ enum TypeRestfulInteractionBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TypeRestfulInteractionBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TypeRestfulInteractionBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

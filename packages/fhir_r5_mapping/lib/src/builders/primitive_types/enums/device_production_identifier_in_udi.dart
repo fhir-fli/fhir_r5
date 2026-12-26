@@ -45,9 +45,7 @@ enum DeviceProductionIdentifierInUDIBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static DeviceProductionIdentifierInUDIBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static DeviceProductionIdentifierInUDIBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -55,9 +53,7 @@ enum DeviceProductionIdentifierInUDIBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static DeviceProductionIdentifierInUDIBuilderEnum? fromString(
-    String? value,
-  ) {
+  static DeviceProductionIdentifierInUDIBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

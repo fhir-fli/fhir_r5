@@ -506,7 +506,7 @@ abstract class $TestReportTestCopyWith<T> extends $BackboneElementCopyWith<T> {
     List<FhirExtension>? modifierExtension,
     FhirString? name,
     FhirString? description,
-    List<TestReportAction>? action,
+    List<TestReportAction1>? action,
     bool? disallowExtensions,
   });
 }
@@ -542,7 +542,7 @@ class _$TestReportTestCopyWithImpl<T> implements $TestReportTestCopyWith<T> {
             : description as FhirString?,
         action: identical(action, fhirSentinel)
             ? _value.action
-            : (action as List<TestReportAction>?) ?? _value.action,
+            : (action as List<TestReportAction1>?) ?? _value.action,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,
@@ -626,7 +626,7 @@ abstract class $TestReportTeardownCopyWith<T>
     FhirString? id,
     List<FhirExtension>? extension_,
     List<FhirExtension>? modifierExtension,
-    List<TestReportAction>? action,
+    List<TestReportAction2>? action,
     bool? disallowExtensions,
   });
 }
@@ -657,7 +657,7 @@ class _$TestReportTeardownCopyWithImpl<T>
             : modifierExtension as List<FhirExtension>?,
         action: identical(action, fhirSentinel)
             ? _value.action
-            : (action as List<TestReportAction>?) ?? _value.action,
+            : (action as List<TestReportAction2>?) ?? _value.action,
         disallowExtensions: identical(disallowExtensions, fhirSentinel)
             ? _value.disallowExtensions
             : disallowExtensions as bool?,

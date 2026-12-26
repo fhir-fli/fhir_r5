@@ -105,9 +105,7 @@ enum InteractionTriggerBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static InteractionTriggerBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static InteractionTriggerBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -115,9 +113,7 @@ enum InteractionTriggerBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static InteractionTriggerBuilderEnum? fromString(
-    String? value,
-  ) {
+  static InteractionTriggerBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

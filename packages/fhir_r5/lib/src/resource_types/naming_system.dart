@@ -52,7 +52,7 @@ class NamingSystem extends MetadataResource {
     super.reviewer,
     super.endorser,
     super.relatedArtifact,
-    super.usage,
+    this.usage,
     required this.uniqueId,
   })  : versionAlgorithmX = singleChoice<VersionAlgorithmXNamingSystem>(
             'NamingSystem.versionAlgorithm[x]', [
@@ -69,7 +69,11 @@ class NamingSystem extends MetadataResource {
     Map<String, dynamic> json,
   ) {
     return NamingSystem(
-      id: JsonParser.parsePrimitive<FhirId>(json, 'id', FhirId.fromJson),
+      id: JsonParser.parsePrimitive<FhirId>(
+        json,
+        'id',
+        FhirId.fromJson,
+      ),
       meta: JsonParser.parseObject<FhirMeta>(
         json,
         'meta',
@@ -279,10 +283,10 @@ class NamingSystem extends MetadataResource {
             ),
           )
           .toList(),
-      usage: JsonParser.parsePrimitive<FhirMarkdown>(
+      usage: JsonParser.parsePrimitive<FhirString>(
         json,
         'usage',
-        FhirMarkdown.fromJson,
+        FhirString.fromJson,
       ),
       uniqueId: (json['uniqueId'] as List<dynamic>)
           .map<NamingSystemUniqueId>(
@@ -397,6 +401,11 @@ class NamingSystem extends MetadataResource {
   /// optionally whether rights are resctricted. (e.g. 'All rights reserved',
   /// 'Some rights reserved').
   final FhirString? copyrightLabel;
+
+  /// [usage]
+  /// Provides guidance on the use of the namespace, including the handling
+  /// of formatting characters, use of upper vs. lower case, etc.
+  final FhirString? usage;
 
   /// [uniqueId]
   /// Indicates how the system may be identified when referenced in

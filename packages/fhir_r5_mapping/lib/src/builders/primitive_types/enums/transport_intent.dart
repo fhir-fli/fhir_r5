@@ -65,9 +65,7 @@ enum TransportIntentBuilderEnum {
   }
 
   /// Converts a string/JSON value to the corresponding enum value.
-  static TransportIntentBuilderEnum? fromJson(
-    dynamic json,
-  ) {
+  static TransportIntentBuilderEnum? fromJson(dynamic json) {
     if (json == null || json is! String) {
       return null;
     }
@@ -75,9 +73,7 @@ enum TransportIntentBuilderEnum {
   }
 
   /// Converts a string to the corresponding enum value.
-  static TransportIntentBuilderEnum? fromString(
-    String? value,
-  ) {
+  static TransportIntentBuilderEnum? fromString(String? value) {
     if (value == null) {
       return null;
     }

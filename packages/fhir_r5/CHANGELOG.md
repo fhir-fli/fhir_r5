@@ -1,5 +1,33 @@
 # fhir_r5
 
+## Unreleased
+
+Breaking: backbone fields that share a name with another backbone of the
+same resource now use the class generated for their own path.
+
+- The generator built each backbone field's type from the resource name and
+  the element name, so a second backbone with the same short name (each
+  gets a numbered class, `ClaimResponseDetail1`) was typed with the first
+  one's class. Reading a valid resource could throw: a `ClaimResponse` with
+  `addItem.detail` failed with "Null check operator used on a null value",
+  because `item.detail`'s class requires `detailSequence`; and
+  `CapabilityStatement.rest.interaction` read its `code` with the
+  type-level value set instead of `SystemRestfulInteraction`.
+
+- Fields that change type: CapabilityStatement.rest.interaction;
+  Citation.citedArtifact classification, statusDate;
+  ClaimResponse.addItem.detail and .detail.subDetail;
+  ExplanationOfBenefit.addItem.bodySite, .detail and .detail.subDetail;
+  InsurancePlan.plan.specificCost.benefit; MeasureReport.group.stratifier
+  .stratum.population; NutritionOrder.supplement.schedule and
+  .enteralFormula.administration.schedule; TestPlan.testCase.dependency;
+  TestReport.test.action and .teardown.action; TestScript.test.action and
+  .teardown.action.
+- `MetadataResource` no longer declares `usage`: R5 MetadataResource has
+  no such element. ActivityDefinition, EventDefinition, Library, Measure
+  and PlanDefinition declare their own `usage` (markdown), and
+  NamingSystem its own `usage` (string, as R5 types it).
+
 ## [0.18.0]
 
 Breaking: every resource's own `id` is a `FhirId`, and `Extension.url` a
