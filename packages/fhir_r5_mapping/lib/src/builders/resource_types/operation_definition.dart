@@ -92,10 +92,10 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
   ) {
     const objectPath = 'OperationDefinition';
     return OperationDefinitionBuilder(
-      id: JsonParser.parsePrimitive<FhirStringBuilder>(
+      id: JsonParser.parsePrimitive<FhirIdBuilder>(
         json,
         'id',
-        FhirStringBuilder.fromJson,
+        FhirIdBuilder.fromJson,
         '$objectPath.id',
       ),
       meta: JsonParser.parseObject<FhirMetaBuilder>(
@@ -854,14 +854,14 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
     switch (childName) {
       case 'id':
         {
-          if (child is FhirStringBuilder) {
+          if (child is FhirIdBuilder) {
             id = child;
             return;
           } else if (child is PrimitiveTypeBuilder) {
             // Try to convert from one primitive type to another
             try {
               final stringValue = child.toString();
-              final converted = FhirStringBuilder.tryParse(stringValue);
+              final converted = FhirIdBuilder.tryParse(stringValue);
               if (converted != null) {
                 id = converted;
                 return;
@@ -1625,7 +1625,7 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
   List<String> typeByElementName(String fieldName) {
     switch (fieldName) {
       case 'id':
-        return ['FhirStringBuilder'];
+        return ['FhirIdBuilder'];
       case 'meta':
         return ['FhirMetaBuilder'];
       case 'implicitRules':
@@ -1720,7 +1720,7 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
     switch (propertyName) {
       case 'id':
         {
-          id = FhirStringBuilder.empty();
+          id = FhirIdBuilder.empty();
           return;
         }
       case 'meta':
@@ -1924,7 +1924,7 @@ class OperationDefinitionBuilder extends CanonicalResourceBuilder {
   OperationDefinitionBuilder clone() => throw UnimplementedError();
   @override
   OperationDefinitionBuilder copyWith({
-    FhirStringBuilder? id,
+    FhirIdBuilder? id,
     FhirMetaBuilder? meta,
     FhirUriBuilder? implicitRules,
     AllLanguagesBuilder? language,
